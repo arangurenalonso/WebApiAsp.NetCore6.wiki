@@ -116,7 +116,9 @@ namespace WebApiAutores.DTOs
         return BadRequest("No existe uno de los autores enviados");
     }
 ```
- 2. Utilizando Mapper Transformo el DTO recibido a un libro y dentro tenga una lista de LibroAutor
+ 2. Utilizando Mapper para transformar el DTO recibido (libroCreacionDTO) al objeto entidad que vamos a insertar (Libro).
+* NOTA: Debemos realizar el mapeo para que transforme la lista de id's en una lista de LibroAutor; que es lo que el objeto espera dentro de los atributos del Libro
+* NOTA: Al momento de Mapear el LibroAutor, no se agrega el Id del Libro; ya que esa acción lo realiza entityframework de manera interna, al momento de hacer la inserción; además antes de crear el libro no tenemos el Id del libro
 ```
 var libro = _mapper.Map<Libro>(libroCreacionDTO);
 
@@ -145,7 +147,7 @@ namespace WebApiAutores.Utilidades
     }
 }
 ```
-3. Realizamos la inserción; internamente entityFramework va a crear el autor y las relaciones
+3. Realizamos la inserción; al realizar la inserción, internamente entityFramework va a crear el autor y las relaciones
 ```
     _dbContext.Add(libro);
     await _dbContext.SaveChangesAsync();
@@ -170,8 +172,7 @@ async public Task<ActionResult> Post(LibroCreacionDTO libroCreacionDTO)
     AsignarOrdenAutores(libro);
     _dbContext.Add(libro);
     await _dbContext.SaveChangesAsync();
-    var libroDTO=_mapper.Map<Libro>(libroCreacionDTO);
-    return CreatedAtRoute("ObtenerLibro",new {id=libro.Id},libroDTO);
+    return Ok();
 }
 ```
 ### Obener Datos Relacionados Muchos a Muchos
