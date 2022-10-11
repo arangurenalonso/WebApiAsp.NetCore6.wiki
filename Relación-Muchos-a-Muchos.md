@@ -176,6 +176,31 @@ async public Task<ActionResult> Post(LibroCreacionDTO libroCreacionDTO)
 }
 ```
 ### Obener Datos Relacionados Muchos a Muchos
+* Generar el DTO de respuesta, donde se va a mostrar los Libros con los Autores; es decir que cuando muestre los Libros muestro sus autores relacionados
+```
+namespace WebApiAutores.DTOs
+{
+    public class LibroDTOConAutores:LibroDTO
+    {
+        public List<AutorDTO> Autores { get; set; }
+    }
+}
+namespace WebApiAutores.DTOs
+{
+    public class LibroDTO
+    {
+        public int Id { get; set; } 
+        public string Titulo { get; set; }
+        public DateTime? FechaPublicacion { get; set; }
+    }
+}
+```
+* Obtener el valor del libro de la Base de datos
+  * Además se debe de incluir los datos relacionados; utilizando las propiedades de navegación
+![image](https://user-images.githubusercontent.com/69709834/195207133-1909d737-67b3-4c40-bc43-12a044c58200.png)
+
+
+* 
 ```
 [HttpGet("{id:int}")]
 async public Task<ActionResult<LibroDTOConAutores>> GetOne(int id)
