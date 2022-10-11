@@ -174,7 +174,7 @@ async public Task<ActionResult> Post(LibroCreacionDTO libroCreacionDTO)
     return CreatedAtRoute("ObtenerLibro",new {id=libro.Id},libroDTO);
 }
 ```
-### Obener 
+### Obener Datos Relacionados Muchos a Muchos
 ```
 [HttpGet("{id:int}")]
 async public Task<ActionResult<LibroDTOConAutores>> GetOne(int id)
