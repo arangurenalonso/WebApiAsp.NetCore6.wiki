@@ -105,6 +105,36 @@ namespace WebApiAutores.DTOs
   1. Valido si los id's de autores exiten en la Base de Datos
   2. Utilizando Mapper Transformo el DTO recibido a un libro y dentro tenga una lista de LibroAutor
 ```
+
+
+namespace WebApiAutores.Utilidades
+{
+    using AutoMapper;
+    using WebApiAutores.DTOs;
+    using WebApiAutores.Models;
+    public class AutoMapperProfiles : Profile
+    {
+        public AutoMapperProfiles()
+        {
+            CreateMap<LibroCreacionDTO, Libro>()            
+                .ForMember(libro => libro.AutoresLibros, opt => opt.MapFrom(MapAutoresLibro));
+        }
+        private List<AutorLibro> MapAutoresLibro(LibroCreacionDTO libroCreacionDTO, Libro libro)
+        {
+            var list = new List<AutorLibro>();
+            if(libroCreacionDTO.AutoresIds == null) { return list; }
+            foreach(var autorId in libroCreacionDTO.AutoresIds)
+            {
+                list.Add(new AutorLibro() {AutorID= autorId });
+            }
+            return list;
+        }
+    }
+}
+
+```
+
+```
 [HttpPost]
 async public Task<ActionResult> Post(LibroCreacionDTO libroCreacionDTO)
 {
