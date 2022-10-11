@@ -6,7 +6,7 @@
 
 ## 1) Genero las entidades
 ### Modelo Autor
-* Además de las propiedades propias de la tabla, colocamos las propiedades de navegación:
+* Además de las propiedades propias de la tabla, colocamos las propiedades de navegación, para poder acceder a las propiedades del Libro:
 1. `public List<AutorLibro> AutoresLibros { get; set; }`
 
 ```
@@ -22,7 +22,7 @@ namespace WebApiAutores.Models
 }
 ```
 ### Modelo Libro
-* Además de las propiedades propias de la tabla, colocamos las propiedades de navegación:
+* Además de las propiedades propias de la tabla, colocamos las propiedades de navegación, para poder acceder a las propiedades del Autor:
 1. `public List<AutorLibro> AutoresLibros { get; set; }`
 ```
 namespace WebApiAutores.Models
@@ -54,7 +54,38 @@ namespace WebApiAutores.Models
     }
 }
 ```
-## 2) Operaciones CRUD en el Controlador
+## 2) Configuramos la tabla
+### Agregamos la tabla
+```
+namespace WebApiAutores
+{
+    using Microsoft.EntityFrameworkCore;
+    using WebApiAutores.Models;
+    public class ApplicationDbContext : DbContext
+    {
+        public ApplicationDbContext(DbContextOptions options) : base(options)
+        {            
+        }
+        public DbSet<Autor> Autors { get; set; }
+        public DbSet<Libro> Libros { get; set; }
+        public DbSet<AutorLibro> AutorLibro { get; set; }
+    }
+}
+```
+### Configuramos la llave primaria compuesta
+* En la Clase que extiende de DbContext sobreescribimos el siguiente método 
+`protected override void OnModelCreating(ModelBuilder modelBuilder){}`
+* Defino la Entidad que quiero cambiar su comportamiento `modelBuilder.Entity<AutorLibro>()`
+* Cambio la llave primaria `.HasKey(al => new { al.AutorID, al.LibroId });`
+```
+ protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<AutorLibro>()
+                .HasKey(al => new { al.AutorID, al.LibroId });
+        }
+```
+## 3) Operaciones CRUD en el Controlador
 ### Obener un Libro
 ```
 [HttpGet("{id:int}")]
