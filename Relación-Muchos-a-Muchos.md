@@ -72,7 +72,7 @@ namespace WebApiAutores
     }
 }
 ```
-### Configuramos la llave primaria compuesta **[En el caso que se quiera utilizar una llave compuesta; ya que también se puede tener una Propiedad Id]**
+### Configuramos la llave primaria compuesta **[En el caso que se quiera utilizar una llave compuesta; ya que también se puede tener una Propiedad Id en la tabla AutorLibro]**
 * En la Clase que extiende de DbContext sobreescribimos el siguiente método 
 `protected override void OnModelCreating(ModelBuilder modelBuilder){}`
 * Defino la Entidad que quiero cambiar su comportamiento `modelBuilder.Entity<AutorLibro>()`
