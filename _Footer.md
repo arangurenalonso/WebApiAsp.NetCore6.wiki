@@ -1,9 +1,13 @@
 # Relación Muchos a Muchos
+* 1 Autor puede haber escrito muchos libros (1 Autor se realaciona con varios Libros)
+* 1 Libro puede ser escrito por varios Autores (1 Libro se relaciona con varios Autores)
+* La Relación Muchos a Muchos se modela utilizando una tabla intermedia; donde se va a colocar la relación de muchos a muchos
 ![image](https://user-images.githubusercontent.com/69709834/195144865-67064e29-07a3-4ec9-93c9-b188fc96ba9f.png)
 
 ## 1) Genero las entidades
 ### Modelo Autor
-
+* Además de las propiedades propias de la tabla, colocamos las propiedades de navegación:
+1. `public List<AutorLibro> AutoresLibros { get; set; }`
 
 ```
 namespace WebApiAutores.Models
@@ -18,6 +22,8 @@ namespace WebApiAutores.Models
 }
 ```
 ### Modelo Libro
+* Además de las propiedades propias de la tabla, colocamos las propiedades de navegación:
+1. `public List<AutorLibro> AutoresLibros { get; set; }`
 ```
 namespace WebApiAutores.Models
 {
@@ -32,6 +38,9 @@ namespace WebApiAutores.Models
 }
 ```
 ### Modelo AutorLibro
+* Además de las propiedades propias de la tabla, colocamos las propiedades de navegación:
+1. `public Libro Libro { get; set; }`
+2. `public Autor Autor { get; set; }`
 ```
 namespace WebApiAutores.Models
 {
