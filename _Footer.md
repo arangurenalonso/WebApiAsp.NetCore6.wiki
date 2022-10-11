@@ -103,9 +103,22 @@ namespace WebApiAutores.DTOs
 ```
 * Realizo la inserción
   1. Valido si los id's de autores exiten en la Base de Datos
+```
+   if (libroCreacionDTO.AutoresIds == null)
+    {
+        return BadRequest("No se puede crear un libro sin autores");
+    }
+    var autoresIds = await _dbContext.Autors
+                                     .Where(autorBD => libroCreacionDTO.AutoresIds.Contains(autorBD.Id))
+                                     .Select(x => x.Id).ToListAsync();
+    if (libroCreacionDTO.AutoresIds.Count != autoresIds.Count)
+    {
+        return BadRequest("No existe uno de los autores enviados");
+    }
+```
   2. Utilizando Mapper Transformo el DTO recibido a un libro y dentro tenga una lista de LibroAutor
 ```
-
+var libro = _mapper.Map<Libro>(libroCreacionDTO);
 
 namespace WebApiAutores.Utilidades
 {
@@ -131,9 +144,13 @@ namespace WebApiAutores.Utilidades
         }
     }
 }
-
 ```
-
+3. Realizamos la inserción; internamente entityFramework va a crear el autor y las relaciones
+```
+    _dbContext.Add(libro);
+    await _dbContext.SaveChangesAsync();
+``` 
+4. El EndPoint Post Quedaria de la siguiente Manera 
 ```
 [HttpPost]
 async public Task<ActionResult> Post(LibroCreacionDTO libroCreacionDTO)
