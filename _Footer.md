@@ -86,7 +86,33 @@ namespace WebApiAutores
         }
 ```
 ## 3) Operaciones CRUD en el Controlador
-### Obener un Libro
+### Insertar Datos Relacionados Muchos a Muchos
+* Definir la entidad donde se va a hacer la inserción de la relación; en este caso cuando voy a ingresar el libro tambien quiero que se ingresen los autores relacionados.
+
+```
+[HttpPost]
+async public Task<ActionResult> Post(LibroCreacionDTO libroCreacionDTO)
+{
+    if (libroCreacionDTO.AutoresIds == null)
+    {
+        return BadRequest("No se puede crear un libro sin autores");
+    }
+    var autoresIds = await _dbContext.Autors
+                                     .Where(autorBD => libroCreacionDTO.AutoresIds.Contains(autorBD.Id))
+                                     .Select(x => x.Id).ToListAsync();
+    if (libroCreacionDTO.AutoresIds.Count != autoresIds.Count)
+    {
+        return BadRequest("No existe uno de los autores enviados");
+    }
+    var libro = _mapper.Map<Libro>(libroCreacionDTO);
+    AsignarOrdenAutores(libro);
+    _dbContext.Add(libro);
+    await _dbContext.SaveChangesAsync();
+    var libroDTO=_mapper.Map<Libro>(libroCreacionDTO);
+    return CreatedAtRoute("ObtenerLibro",new {id=libro.Id},libroDTO);
+}
+```
+### Obener 
 ```
 [HttpGet("{id:int}")]
 async public Task<ActionResult<LibroDTOConAutores>> GetOne(int id)
