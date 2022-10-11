@@ -88,7 +88,22 @@ namespace WebApiAutores
 ## 3) Operaciones CRUD en el Controlador
 ### Insertar Datos Relacionados Muchos a Muchos
 * Definir la entidad donde se va a hacer la inserción de la relación; en este caso cuando voy a ingresar el libro tambien quiero que se ingresen los autores relacionados.
-
+* Creo el DTO que va a ser utilizado para realizar la creación del Libro
+  * El DTO Debe incluir los datos relacionados; puede recibir una lista de los autores id's o una lista de autores
+```
+namespace WebApiAutores.DTOs
+{
+    public class LibroCreacionDTO
+    {
+        public string Titulo { get; set; }
+        public DateTime? FechaPublicacion { get; set; }
+        public List<int> AutoresIds { get; set; }
+    }
+}
+```
+* Realizo la inserción
+  1. Valido si los id's de autores exiten en la Base de Datos
+  2. Utilizando Mapper Transformo el DTO recibido a un libro y dentro tenga una lista de LibroAutor
 ```
 [HttpPost]
 async public Task<ActionResult> Post(LibroCreacionDTO libroCreacionDTO)
