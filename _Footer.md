@@ -54,8 +54,8 @@ namespace WebApiAutores.Models
     }
 }
 ```
-## 2) Configuramos la tabla
-### Agregamos la tabla
+## 2) Configuramos las tablas de nuestra base de datos
+### Agregamos las clases modelos a Nuestra Base de Datos
 ```
 namespace WebApiAutores
 {
