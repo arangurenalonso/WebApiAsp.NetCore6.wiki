@@ -16,7 +16,6 @@ namespace WebApiAutores.Models
         public List<AutorLibro> AutoresLibros { get; set; }
     }
 }
-
 ```
 ### Modelo Libro
 ```
@@ -31,6 +30,32 @@ namespace WebApiAutores.Models
         public List<AutorLibro> AutoresLibros { get; set; }
     }
 }
-
-
+```
+### Modelo AutorLibro
+```
+namespace WebApiAutores.Models
+{
+    public class AutorLibro
+    {
+        public int LibroId { get; set; }
+        public int AutorID { get; set; }
+        public int Orden { get; set; }
+        public Libro Libro { get; set; }
+        public Autor Autor { get; set; }
+    }
+}
+```
+## 2) Operaciones CRUD en el Controlador
+### Obener un Libro
+```
+[HttpGet("{id:int}")]
+async public Task<ActionResult<LibroDTOConAutores>> GetOne(int id)
+{
+    var libro = await _dbContext.Libros
+                                .Include(libroBD => libroBD.AutoresLibros).ThenInclude(autoresLibroDB=> autoresLibroDB.Autor)
+                                .FirstOrDefaultAsync(x => x.Id == id);
+    if(libro==null)return NotFound();
+    libro.AutoresLibros=libro.AutoresLibros.OrderBy(x=>x.Orden).ToList();
+    return _mapper.Map<LibroDTOConAutores>(libro);
+}
 ```
