@@ -1,9 +1,11 @@
-# Relación Muchos a muchos
-![image](https://user-images.githubusercontent.com/69709834/195140029-6a468830-710b-4529-95c5-9b55ea3efe72.png)
-## Paso 1) Creo los modelos
+# Relación Muchos a Muchos
+![image](https://user-images.githubusercontent.com/69709834/195144865-67064e29-07a3-4ec9-93c9-b188fc96ba9f.png)
+
+## 1) Genero las entidades
 ### Modelo Autor
 
-`
+
+```
 namespace WebApiAutores.Models
 {
     using System.Collections.Generic;
@@ -14,11 +16,13 @@ namespace WebApiAutores.Models
         public List<AutorLibro> AutoresLibros { get; set; }
     }
 }
-`
-## Modelo Libro
-`namespace WebApiAutores.Models
+
+```
+### Modelo Libro
+```
+namespace WebApiAutores.Models
 {
-    using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
     public class Libro
     {
         public int Id { get; set; }
@@ -26,5 +30,7 @@ namespace WebApiAutores.Models
         public DateTime? FechaPublicacion { get; set; }
         public List<AutorLibro> AutoresLibros { get; set; }
     }
-}`
+}
 
+
+```
