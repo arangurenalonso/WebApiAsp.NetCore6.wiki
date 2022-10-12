@@ -175,7 +175,7 @@ async public Task<ActionResult> Post(LibroCreacionDTO libroCreacionDTO)
     return Ok();
 }
 ```
-### Obener Datos Relacionados Muchos a Muchos
+### Obener Registro con tabla Relacionada Muchos a Muchos
 * Generar el DTO para la respuesta, donde se va a mostrar los Libros con los Autores; es decir que cuando muestre los Libros muestro sus autores relacionados
 ```
 namespace WebApiAutores.DTOs
@@ -241,5 +241,22 @@ async public Task<ActionResult<LibroDTOConAutores>> GetOne(int id)
     if(libro==null)return NotFound();
     libro.AutoresLibros=libro.AutoresLibros.OrderBy(x=>x.Orden).ToList();
     return _mapper.Map<LibroDTOConAutores>(libro);
+}
+```
+
+### Actualizar Registro con tabla Relacionada Muchos a Muchos
+
+```
+[HttpPut("{id:int}")]
+async public Task<ActionResult> Put(LibroCreacionDTO libroCreacionDTO, int id)
+{
+    var libroDB = await _dbContext.Libros
+                        .Include(x => x.AutoresLibros)
+                        .FirstOrDefaultAsync(x=>x.Id==id);
+    if (libroDB == null) return NotFound();
+    libroDB = _mapper.Map(libroCreacionDTO, libroDB);
+    AsignarOrdenAutores(libroDB);
+    await _dbContext.SaveChangesAsync();
+    return NoContent();
 }
 ```
