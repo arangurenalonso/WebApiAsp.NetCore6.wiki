@@ -186,6 +186,14 @@ services.AddControllers()
             )
 ```
 ***
+> Evitar respuestas con valores Null
+* Ocurre producto que 
+* Solución: 
+1. Crear una clase con las propiedades de la entidad (clase AutorDTO)
+2. Crear otra clase con las propiedades de navegación que ocacionan el null 
+3. Aplicar Herencia; la segunda clase va a heredar de la primera clase para que tengan todas las propiedades de la entidad
+![image](https://user-images.githubusercontent.com/69709834/195408085-21fa2d0f-72f5-4c6c-a764-f4ac887421cb.png)
+***
 * Generar el DTO para la respuesta, donde se va a mostrar los Libros con los Autores; es decir que cuando muestre los Libros muestro sus autores relacionados
 ```
 namespace WebApiAutores.DTOs
