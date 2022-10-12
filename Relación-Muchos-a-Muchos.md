@@ -176,6 +176,16 @@ async public Task<ActionResult> Post(LibroCreacionDTO libroCreacionDTO)
 }
 ```
 ### Obener Registro con tabla Relacionada Muchos a Muchos
+***
+> Evitar referencia Ciclica.
+* Esto ocurre cuando se quiere hacer consultas desde ambas entidades relacionadas; es decir al consultar los libros obtener los autores relacionados y al consultar los autores obtener los libros
+```
+services.AddControllers()
+        .AddJsonOptions(x => 
+                x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles
+            )
+```
+***
 * Generar el DTO para la respuesta, donde se va a mostrar los Libros con los Autores; es decir que cuando muestre los Libros muestro sus autores relacionados
 ```
 namespace WebApiAutores.DTOs
