@@ -176,7 +176,7 @@ async public Task<ActionResult> Post(LibroCreacionDTO libroCreacionDTO)
 }
 ```
 ### Obener Datos Relacionados Muchos a Muchos
-* Generar el DTO de respuesta, donde se va a mostrar los Libros con los Autores; es decir que cuando muestre los Libros muestro sus autores relacionados
+* Generar el DTO para la respuesta, donde se va a mostrar los Libros con los Autores; es decir que cuando muestre los Libros muestro sus autores relacionados
 ```
 namespace WebApiAutores.DTOs
 {
@@ -195,12 +195,42 @@ namespace WebApiAutores.DTOs
     }
 }
 ```
-* Obtener el valor del libro de la Base de datos
+* Buscar el libro en la Base de datos
   * Además se debe de incluir los datos relacionados; utilizando las propiedades de navegación
 ![image](https://user-images.githubusercontent.com/69709834/195207133-1909d737-67b3-4c40-bc43-12a044c58200.png)
+* Mapear el Libro obtenido en el objeto de respuesta
+```
+return _mapper.Map<LibroDTOConAutores>(libro);
 
+namespace WebApiAutores.Utilidades
+{
+    using AutoMapper;
+    using WebApiAutores.DTOs;
+    using WebApiAutores.Models;
+    public class AutoMapperProfiles : Profile
+    {
+        public AutoMapperProfiles()
+        {
+            CreateMap<Libro, LibroDTOConAutores>()
+                .ForMember(libroDTO => libroDTO.Autores, opt => opt.MapFrom(MapLibroDTOAutores));
+        }
 
-* 
+        private List<AutorDTO> MapLibroDTOAutores(Libro libro, LibroDTO libroDTO)
+        { 
+            var list = new List<AutorDTO>();
+
+            if (libro.AutoresLibros == null) { return list; }
+            foreach (var autorLibro in libro.AutoresLibros)
+            {
+                list.Add(new AutorDTO() { Id = autorLibro.AutorID, Name = autorLibro.Autor.Name });
+            }
+            return list;
+        }
+    }
+}
+
+```
+* El EndPoint queda de la siguiente manera
 ```
 [HttpGet("{id:int}")]
 async public Task<ActionResult<LibroDTOConAutores>> GetOne(int id)
