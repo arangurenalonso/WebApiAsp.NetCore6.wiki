@@ -278,3 +278,20 @@ async public Task<ActionResult> Put(LibroCreacionDTO libroCreacionDTO, int id)
     return NoContent();
 }
 ```
+
+### Eliminar Registro con relación Muchos a Muchos
+```
+[HttpDelete("{id:int}")]
+async public Task<ActionResult> Delete(int id)
+{
+    var existe = await _dbContext.Libros.AnyAsync(x => x.Id == id);
+    if (!existe)
+    {
+        return NotFound();
+    }
+    _dbContext.Remove(new Libro() { Id = id });
+    await _dbContext.SaveChangesAsync();
+    return Ok();
+}
+```
+
