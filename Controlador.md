@@ -1,6 +1,9 @@
 # Reglas de Ruteo
-* Permite Mapear una ruta con un EndPoint; es decir, cuando hacemos una petición Http hacia nuestro endpoint 
-  * aa
+* Permite Mapear una ruta con un EndPoint.  
+  * Cuando hacemos una petición Http hacia nuestro endpoint, ASP.Net Core sabe que endpoint ejecutar, mediante la URL y el método definido.
+![image](https://user-images.githubusercontent.com/69709834/196546042-fc0f6c4d-729a-4e63-bd1a-2b72391f1ecd.png)
+    * EndPoint es un método de un controlador.
+
 
 
 /*
