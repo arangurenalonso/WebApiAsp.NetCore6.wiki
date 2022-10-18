@@ -3,10 +3,12 @@
   * Cuando hacemos una petición HTTP hacia nuestro WebApi, ASP.Net Core sabe que endpoint ejecutar mediante la ruta y el método definido por el cliente.
     * EndPoint -> Método de un controlador (Una Acción que se ejecuta en respuesta a una petición HTTP realizada por el cliente.)
     * Método HTTP [Get, Post, Put, Delete, etc].
+
 ![image](https://user-images.githubusercontent.com/69709834/196546042-fc0f6c4d-729a-4e63-bd1a-2b72391f1ecd.png)
 * Controlador
   * Clase que agrupa un conjunto de EndPoints de un recurso específico.
     * Recurso -> Entidad de nuestra base de datos ejemplo: Autor, Libro, Comentario, Usuario
+  * 
 
 
 
