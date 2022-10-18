@@ -12,8 +12,16 @@
   * Nomenclatura del Controlador -> [NombreRecursoPlural]+Controller Ejm: AutoresController
 
 ![image](https://user-images.githubusercontent.com/69709834/196553764-d5c22571-0d61-4173-99e3-3ac08e5c67ea.png)
+  * 
 
-
+```
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+      ...Codigo
+    }
+```
 
      -> Un Controlador es una clase que agrupa un conjunto de acciones de un recurso en específico
      -> Una Acción (o endpoint) es un método de un controlador que se ejecuta en respuesta a una petición
