@@ -8,7 +8,9 @@
 * Controlador
   * Clase que agrupa un conjunto de EndPoints de un recurso específico.
     * Recurso -> Entidad de nuestra base de datos ejemplo: Autor, Libro, Comentario, Usuario
-  * 
+  *  Nomenclatura del Controlador -> [NombreRecursoPlural]+Controller Ejm: AutoresController
+
+![image](https://user-images.githubusercontent.com/69709834/196553764-d5c22571-0d61-4173-99e3-3ac08e5c67ea.png)
 
 
 
@@ -17,7 +19,7 @@
      HTTP realizada hacia la ruta definida por el controlador.
         Ejm: Si el cliente ha hecho una petición get hacia la ruta api/autores se ejecuta el endpoint
             [HttpGet] async public Task<ActionResult<List<Autor>>> Get(){codigo}
-     -> Nomenclatura Controlador: [NombreRecursoPlural]+Controller Ejm: AutoresController
+     ->
      -> Los controladores van en una carpeta Controllers
      -> Ruta del Controlador: Por convención el nombre de la ruta se define => api/[NombreRecursoPlural]
             Ejm:api/autores
