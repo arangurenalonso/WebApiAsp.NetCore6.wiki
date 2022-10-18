@@ -2,7 +2,7 @@
 * Permite Mapear una ruta con un EndPoint.  
   * Cuando hacemos una petición HTTP hacia nuestro WebApi, ASP.Net Core sabe que endpoint ejecutar mediante la ruta y el método definido por el cliente.
     * EndPoint -> Método de un controlador
-      *  es un método de un controlador que se ejecuta en respuesta a una petición HTTP realizada por el cliente hacia la ruta definida por el controlador
+      *  Método de un controlador que se ejecuta en respuesta a una petición HTTP realizada por el cliente hacia la ruta definida por el controlador
     * Método HTTP [Get, Post, Put, Delete, etc].
   * Ejemplo: Si el cliente ha hecho una petición get hacia la ruta api/Autores se ejecuta el siguiente endpoint
           
@@ -16,6 +16,15 @@
 ![image](https://user-images.githubusercontent.com/69709834/196553764-d5c22571-0d61-4173-99e3-3ac08e5c67ea.png)
 
   * 
+  * 
+  * 
+  * 
+  * 
+  * 
+  * 
+
+
+  * 
 
 ```
     [ApiController]
@@ -25,8 +34,6 @@
       ...Codigo
     }
 ```
-
-     -> Un Controlador es una clase que agrupa un conjunto de acciones de un recurso en específico
 
      -> Ruta del Controlador: Por convención el nombre de la ruta se define => api/[NombreRecursoPlural]
             Ejm:api/autores
