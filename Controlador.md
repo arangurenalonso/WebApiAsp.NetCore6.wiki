@@ -1,10 +1,12 @@
 # Reglas de Ruteo
 * Permite Mapear una ruta con un EndPoint.  
   * Cuando hacemos una petición HTTP hacia nuestro WebApi, ASP.Net Core sabe que endpoint ejecutar mediante la ruta y el método definido por el cliente.
-    * EndPoint -> Método de un controlador (Una Acción que se ejecuta en respuesta a una petición HTTP realizada por el cliente.)
+    * EndPoint -> Método de un controlador
+      *  es un método de un controlador que se ejecuta en respuesta a una petición HTTP realizada por el cliente hacia la ruta definida por el controlador
     * Método HTTP [Get, Post, Put, Delete, etc].
-
-![image](https://user-images.githubusercontent.com/69709834/196546042-fc0f6c4d-729a-4e63-bd1a-2b72391f1ecd.png)
+  * Ejemplo: Si el cliente ha hecho una petición get hacia la ruta api/Autores se ejecuta el siguiente endpoint
+          
+![image](https://user-images.githubusercontent.com/69709834/196556748-1520d1eb-97a8-4f8e-8ec7-688082bf50a1.png)
 * Controlador
   * Clase que agrupa un conjunto de EndPoints de un recurso específico.
     * Recurso -> Entidad de nuestra base de datos ejemplo: Autor, Libro, Comentario, Usuario
@@ -12,6 +14,7 @@
   * Nomenclatura del Controlador -> [NombreRecursoPlural]+Controller Ejm: AutoresController
 
 ![image](https://user-images.githubusercontent.com/69709834/196553764-d5c22571-0d61-4173-99e3-3ac08e5c67ea.png)
+
   * 
 
 ```
@@ -24,10 +27,6 @@
 ```
 
      -> Un Controlador es una clase que agrupa un conjunto de acciones de un recurso en específico
-     -> Una Acción (o endpoint) es un método de un controlador que se ejecuta en respuesta a una petición
-     HTTP realizada hacia la ruta definida por el controlador.
-        Ejm: Si el cliente ha hecho una petición get hacia la ruta api/autores se ejecuta el endpoint
-            [HttpGet] async public Task<ActionResult<List<Autor>>> Get(){codigo}
 
      -> Ruta del Controlador: Por convención el nombre de la ruta se define => api/[NombreRecursoPlural]
             Ejm:api/autores
