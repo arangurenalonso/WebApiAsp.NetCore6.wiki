@@ -1,0 +1,103 @@
+# Reglas de Ruteo
+* Permite Mapear una ruta con un EndPoint; es decir, cuando hacemos una petición Http hacia nuestro endpoint 
+  * aa
+
+
+/*
+     ***********************
+     https://miapi.com/api/autores
+     |----Dominio-----|-Recursos-|
+     -> Un Controlador es una clase que agrupa un conjunto de acciones de un recurso en específico
+     -> Una Acción (o endpoint) es un método de un controlador que se ejecuta en respuesta a una petición
+     HTTP realizada hacia la ruta definida por el controlador.
+        Ejm: Si el cliente ha hecho una petición get hacia la ruta api/autores se ejecuta el endpoint
+            [HttpGet] async public Task<ActionResult<List<Autor>>> Get(){codigo}
+     -> Nomenclatura Controlador: [NombreRecursoPlural]+Controller Ejm: AutoresController
+     -> Los controladores van en una carpeta Controllers
+     -> Ruta del Controlador: Por convención el nombre de la ruta se define => api/[NombreRecursoPlural]
+            Ejm:api/autores
+            Es decir la ruta se llame igual al prefijo del controlador
+     -> No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta 
+     -> Anexar un segmento de URL al Api: Agrega a la ruta del controlador  
+        Ejm: [HttpGet("first")] ->api/autores/first
+        > Nota:
+            # [HttpGet]             => Si no colocamos parentecis 
+                                       heredo la ruta del controlador  
+                                       resultado: api/autores
+            # [HttpGet("first")]    => Si agregamos un texto dentro de los parenticis 
+                                       concatenamos el texto a la ruta del controlador
+                                       resultado: api/autores/first
+            # [HttpGet("/first")]   => Si agregamos un texto en el parenticis precedida por un /
+                                       sobreescribimos la ruta
+                                       resultado: first
+        
+    -> Variables de Ruta
+        # PathParams 
+          > Agregar variable definiendolo como un segmento de URL colocado entre llaves y agregando el tipo de dato
+          > Dentro de los parametros del método definimos un parametro con el mismo nombre de la variable de ruta
+          Ejm:
+            [HttpDelete("{id:int}")] async public Task<ActionResult> Delete( int id)
+          > Mandar Varios parametros: Para mandar varios parametros deben estar separador por /
+          Ejm:
+            [HttpGet("{id:int}/{param2}")] async public Task<ActionResult<Autor>> FindById(int id,string param2)
+          > Variable opcional: Coloco el signo de interrogación
+          Ejm:
+            [HttpGet("{id:int}/{param2?}")] async public Task<ActionResult<Autor>> FindById(int id,string? param2)
+          > Variable con valor por defecto: Coloco el signo igual y lo igualo a la variable de ruta
+          Ejm:
+            [HttpGet("{id:int}/{param2=persona}")] async public Task<ActionResult<Autor>> FindById(int id,string? param2)
+    -> Tipos de datos de retorno
+        # Tipo Especifico: Cualquier tipo de dato que no sea ActionResult ni IActionResult
+            public List<Autor> Get(){}
+        # ActionResult<T> -> De Preferencia para retornar el tipo de dato que deseo
+            async public Task<ActionResult<List<Autor>>> Get()
+        # IActionResult -> Solo puede retornar cualquier cosa que implemente IActionResult ejemplo Ok(autor)
+            async public IActionResult Get()
+        Nota: NotFound(), Ok(), etc heredan de ActionResult
+
+    -> ModelBinding
+        > Permite mapear datos de una petición Http a los parametros de un endpoint
+            Ejm:
+                [HttpPut("{id:int}")] async public Task<ActionResult> Put(Autor autor, int id)
+        > Especificar de donde voy a mapear los datos; 
+            # FromBody=> Cuerpo de la petición
+            # FromRoute=> Como variable de ruta https://localhost:7092/api/Autores/Alonso
+                Ejm:
+                    [HttpPut("{id:int}")] async public Task<ActionResult> Put([FromBody]Autor autor,[FromRoute] int id)
+            # FromQuery=> Desde un queryparam https://localhost:7092/api/Autores?nombre=Alonso, 
+                Ejm:
+                    [HttpGet] async public Task<ActionResult<List<Autor>>> Get([FromQuery] string? nombre)
+            # FromHeader => Desde la cabecera de la petición como authorization
+            # FromServices => Desde un service interno
+            # FromForm => Cuando viene con el tipo de contenido application/x-www-url-formencoded;
+                        Se utiliza cuando querramos recibir archivos desde nuestros clientes Img, Pdf, Word, etc
+
+     -> Validación a nivel de controlador
+        > Son Validaciones que necesitas una conexción con la BD, para poder ejecutarlas; por ejemplo:
+          Validar que 2 autores tengan el mismo nombre
+
+            var existeAutorConElmismoNombre=await _context.Autors.AnyAsync(x=>x.Name==autor.Name);
+            if (existeAutorConElmismoNombre)
+            {
+                return BadRequest($"ya existe un autor con el nombre {autor.Name}");
+            }
+    Principio Solid -> Responsabilidad Única
+    RESPONSABILIDAD DEL CONTROLADOR
+        > Recibir peticiones HTTP realizadas hacia nuestra web api
+        > Coordinar el procesamiento de dicha petición
+
+    RESPONSABILIDAD DEL SERVICE
+        > Logica de negocio 
+
+    REPONSABILIDAD DLE REPOSITORY
+        > Realizar transacciones con la BD 
+
+    INYECCIÓN DE DEPENDENCIA
+    > Cuando una clase A utiliza una clase B, decimos que la clase B es una dependencia de la clase A
+    > Parte de uno de los Principios Solid; Nuestras clases deberían de depender de abstracciones y no de clases concretas
+        para lograr que la clase dependa lo menos posible de otra clase y que sea flexible.
+    Acoplamiento:
+        Alto-> Cuando se instancia dentro de la clase un objeto
+        Bajo-> Cuando pasamos un objeto mediante el constructor decimos que el objeto ha sido inyectando a la clase 
+               y lo hacemos más flexible si utilizamos una interfaz (Siguiendo el principio SOLID)
+     */
