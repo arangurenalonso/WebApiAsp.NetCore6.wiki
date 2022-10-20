@@ -10,7 +10,7 @@
   * Recibir peticiones HTTP realizadas hacia nuestra web api
   * Coordinar el procesamiento de dicha petición
 
-* Enrutado de Controladores
+* Reglas de Ruteo
   * Permite Mapear una ruta con un EndPoint; Los controladores usan el [middleware] de enrutamiento para buscar coincidencias con las direcciones URL de las solicitudes entrantes y asignarlas a [acciones]
   * Cuando hacemos una petición HTTP hacia nuestro WebApi, ASP.Net Core sabe que endpoint ejecutar mediante la ruta y el método definido por el cliente.
     * EndPoint -> Método de un controlador
