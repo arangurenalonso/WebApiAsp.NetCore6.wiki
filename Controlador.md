@@ -6,6 +6,10 @@
 
 ![image](https://user-images.githubusercontent.com/69709834/196553764-d5c22571-0d61-4173-99e3-3ac08e5c67ea.png)
 
+* Responsabilidad del controlador
+  * Recibir peticiones HTTP realizadas hacia nuestra web api
+  * Coordinar el procesamiento de dicha petición
+
 * Permite Mapear una ruta con un EndPoint.  
   * Cuando hacemos una petición HTTP hacia nuestro WebApi, ASP.Net Core sabe que endpoint ejecutar mediante la ruta y el método definido por el cliente.
     * EndPoint -> Método de un controlador
@@ -134,9 +138,7 @@ namespace WebApiAutores.Controllers
                 return BadRequest($"ya existe un autor con el nombre {autor.Name}");
             }
     Principio Solid -> Responsabilidad Única
-    RESPONSABILIDAD DEL CONTROLADOR
-        > Recibir peticiones HTTP realizadas hacia nuestra web api
-        > Coordinar el procesamiento de dicha petición
+
 
     RESPONSABILIDAD DEL SERVICE
         > Logica de negocio 
