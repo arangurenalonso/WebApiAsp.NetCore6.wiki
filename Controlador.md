@@ -106,27 +106,11 @@ namespace WebApiAutores.Controllers
   * Anexar un segmento de URL al Api (Agregar a la ruta del controlador un segmento de URL)
     * El segmento de la URL se agrega dentro de decorador del método HTTP Ejm: [HttpGet("first")].
       * la Ruta para invocar al EndPoint sería /api/Autores/first 
-
 ![image](https://user-images.githubusercontent.com/69709834/196992953-f087c594-d61d-4a9d-a399-061c54aa2d8b.png)
+    * En el caso que no se especifique una segmento adicional de URL, para invocar el EndPoint sería a travez de la ruta del controlador; en este caso /api/Autores
+![image](https://user-images.githubusercontent.com/69709834/196997854-9effb04a-e6c8-49c4-9581-6a98a6e2a135.png)
 
-      * NOTA: En el caso que no se especifique una segmento adicional de URL, para invocar el EndPoint sería a travez de la ruta del controlador; en este caso /api/Autores
-
-```
-namespace WebApiAutores.Controllers
-{ 
-    [ApiController]
-    [Route("api/[controller]")]
-    public class AutoresController : ControllerBase 
-    {
-        [HttpGet]
-        async public Task<ActionResult<List<Autor>>> Get()
-        {
-           ...codigo
-        }      
-    }
-}
-```
-  * Un EndPoint puede ser invocado por varias rutas; en este caso pued eser invocado por
+  * Un EndPoint puede ser invocado por varias rutas; en este caso puede ser invocado por
     * /api/Autores/first
     * /api/Autores/primero
 ```
