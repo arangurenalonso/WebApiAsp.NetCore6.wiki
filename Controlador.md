@@ -63,18 +63,47 @@ namespace WebApiAutores.Controllers
    }
 }
 ```
-  * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta
- 
-  * 
-  * 
-  * 
-  * 
 
+* Decoradores para definir los métodos HTTP
+  * Cada decorador va a representar un método HTTP; Entre los principales decoradores tenemos
+    1. [HttpGet]    -> Obtener registro
+    2. [HttpPost]   -> Crear registro
+    3. [HttpPut]    -> Actualizar registro
+    4. [HttpDelete] -> Eliminar registro
 
-  * 
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet]
+        async public Task<ActionResult<List<Autor>>> Get()
+        {
+           ...codigo
+        }        
+        [HttpPost]
+        async public Task<ActionResult> Post(Autor autor)
+        {
+            ...codigo
+        }
+        [HttpPut("{id:int}")]
+        async public Task<ActionResult> Put([FromBody]Autor autor,[FromRoute] int id)
+        {
+           ...codigo
+        }
+        [HttpDelete("{id:int}")]
+        async public Task<ActionResult> Delete( int id)
+        {
+           ...codigo
+        }
 
-
-     -> Anexar un segmento de URL al Api: Agrega a la ruta del controlador  
+    }
+}
+```
+  * Anexar un segmento de URL al Api (Agregar a la ruta del controlador un segmento de URL)
+  
         Ejm: [HttpGet("first")] ->api/autores/first
         > Nota:
             # [HttpGet]             => Si no colocamos parentecis 
@@ -87,6 +116,19 @@ namespace WebApiAutores.Controllers
                                        sobreescribimos la ruta
                                        resultado: first
         
+
+
+  * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta
+
+  * 
+  * 
+  * 
+
+
+  * 
+
+
+     -> 
     -> Variables de Ruta
         # PathParams 
           > Agregar variable definiendolo como un segmento de URL colocado entre llaves y agregando el tipo de dato
