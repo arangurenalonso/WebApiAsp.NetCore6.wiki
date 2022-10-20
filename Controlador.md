@@ -104,7 +104,15 @@ namespace WebApiAutores.Controllers
 }
 ```
   * Anexar un segmento de URL al Api (Agregar a la ruta del controlador un segmento de URL)
-  
+    * El segmento de la URL se agrega dentro de decorador del método HTTP Ejm: [HttpGet("first")]
+```
+[HttpGet("first")]
+async public Task<ActionResult<Autor>> GetFirstAutor()
+{
+    ...codigo
+}
+```
+https://localhost:7092/api/Autores
         Ejm: [HttpGet("first")] ->api/autores/first
         > Nota:
             # [HttpGet]             => Si no colocamos parentecis 
