@@ -104,15 +104,14 @@ namespace WebApiAutores.Controllers
 }
 ```
   * Anexar un segmento de URL al Api (Agregar a la ruta del controlador un segmento de URL)
-    * El segmento de la URL se agrega dentro de decorador del método HTTP Ejm: [HttpGet("first")]
-```
-[HttpGet("first")]
-async public Task<ActionResult<Autor>> GetFirstAutor()
-{
-    ...codigo
-}
-```
-https://localhost:7092/api/Autores
+    * El segmento de la URL se agrega dentro de decorador del método HTTP Ejm: [HttpGet("first")].
+      * la Ruta para invocar al EndPoint sería /api/Autores/first 
+
+![image](https://user-images.githubusercontent.com/69709834/196992953-f087c594-d61d-4a9d-a399-061c54aa2d8b.png)
+
+  * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta
+
+
         Ejm: [HttpGet("first")] ->api/autores/first
         > Nota:
             # [HttpGet]             => Si no colocamos parentecis 
@@ -125,9 +124,8 @@ https://localhost:7092/api/Autores
                                        sobreescribimos la ruta
                                        resultado: first
         
-  * Un EndPoint puede responder a más de 1 URL
+  * Un EndPoint puede ser invocado por varias rutas a más de 1 URL
 
-  * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta
 
   * 
   * 
@@ -179,15 +177,6 @@ https://localhost:7092/api/Autores
             # FromForm => Cuando viene con el tipo de contenido application/x-www-url-formencoded;
                         Se utiliza cuando querramos recibir archivos desde nuestros clientes Img, Pdf, Word, etc
 
-     -> Validación a nivel de controlador
-        > Son Validaciones que necesitas una conexción con la BD, para poder ejecutarlas; por ejemplo:
-          Validar que 2 autores tengan el mismo nombre
-
-            var existeAutorConElmismoNombre=await _context.Autors.AnyAsync(x=>x.Name==autor.Name);
-            if (existeAutorConElmismoNombre)
-            {
-                return BadRequest($"ya existe un autor con el nombre {autor.Name}");
-            }
     Principio Solid -> Responsabilidad Única
 
 
