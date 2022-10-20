@@ -109,6 +109,35 @@ namespace WebApiAutores.Controllers
 
 ![image](https://user-images.githubusercontent.com/69709834/196992953-f087c594-d61d-4a9d-a399-061c54aa2d8b.png)
 
+      * NOTA: En el caso que no se especifique una segmento adicional de URL, para invocar el EndPoint sería a travez de la ruta del controlador; en este caso /api/Autores
+
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet]
+        async public Task<ActionResult<List<Autor>>> Get()
+        {
+           ...codigo
+        }      
+    }
+}
+```
+  * Un EndPoint puede ser invocado por varias rutas; en este caso pued eser invocado por
+    * /api/Autores/first
+    * /api/Autores/primero
+```
+[HttpGet("first")]
+[HttpGet("primero")]
+async public Task<ActionResult<Autor>> GetFirstAutor()
+{
+    ...codigo
+}
+```
+
   * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta
 
 
@@ -124,7 +153,6 @@ namespace WebApiAutores.Controllers
                                        sobreescribimos la ruta
                                        resultado: first
         
-  * Un EndPoint puede ser invocado por varias rutas a más de 1 URL
 
 
   * 
