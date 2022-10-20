@@ -121,22 +121,13 @@ async public Task<ActionResult<Autor>> GetFirstAutor()
     ...codigo
 }
 ```
+  * Sobreescribir segmento de ruta
+    * Para cambiar el segmento de URL se debe de agregar el "/" previo a la definición de la ruta en el decorador del método HTTP
+![image](https://user-images.githubusercontent.com/69709834/197002660-faf25266-1ab4-408d-96bf-6b4ab19a2aef.png)
+
 
   * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta
 
-
-        Ejm: [HttpGet("first")] ->api/autores/first
-        > Nota:
-            # [HttpGet]             => Si no colocamos parentecis 
-                                       heredo la ruta del controlador  
-                                       resultado: api/autores
-            # [HttpGet("first")]    => Si agregamos un texto dentro de los parenticis 
-                                       concatenamos el texto a la ruta del controlador
-                                       resultado: api/autores/first
-            # [HttpGet("/first")]   => Si agregamos un texto en el parenticis precedida por un /
-                                       sobreescribimos la ruta
-                                       resultado: first
-        
 
 
   * 
