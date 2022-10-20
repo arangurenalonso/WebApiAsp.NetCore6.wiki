@@ -7,38 +7,69 @@
   * Ejemplo: Si el cliente ha hecho una petición get hacia la ruta api/Autores se ejecuta el siguiente endpoint
           
 ![image](https://user-images.githubusercontent.com/69709834/196556748-1520d1eb-97a8-4f8e-8ec7-688082bf50a1.png)
+
 * Controlador
   * Clase que agrupa un conjunto de EndPoints de un recurso específico.
     * Recurso -> Entidad de nuestra base de datos ejemplo: Autor, Libro, Comentario, Usuario
-  * Los controladores van en una carpeta Controllers
+  * Los controladores por convención van en una carpeta Controllers
   * Nomenclatura del Controlador -> [NombreRecursoPlural]+Controller Ejm: AutoresController
 
 ![image](https://user-images.githubusercontent.com/69709834/196553764-d5c22571-0d61-4173-99e3-3ac08e5c67ea.png)
 
-  * 
-  * 
-  * 
-  * 
-  * 
-  * 
-  * 
-
-
-  * 
-
+  *  Para aplicación WebApi donde no haya vistas, debemos configurar el service el método de extensión AddControllers()
+     * El método se agregar en la clase StartUp o Program dependiendo de la configuración que se tenga.
+     * El método AddController registra todo lo que se necesita para el desarrollo de API web. 
+       * Controllers 
+       * Model Binding
+       * API Explorer
+       * Authorization
+       * CORS
+       * Validations
+       * Formatter Mapping
 ```
-    [ApiController]
-    [Route("api/[controller]")]
-    public class AutoresController : ControllerBase 
+namespace WebApiAutores
+{
+    public class Startup
     {
-      ...Codigo
-    }
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services.AddControllers();
+        }
+}
 ```
-
-     -> Ruta del Controlador: Por convención el nombre de la ruta se define => api/[NombreRecursoPlural]
+  * Estructura básica para una clase Controller
+    1. Extender de ControllerBase: Para que una clase sea considerada como Controlador para ApiRest.
+    2. [ApiController]: Decorador que permite realizar validaciones automáticas respecto a la data recibida en nuestor controlador
+    3. [Route("api/autores")] 
+       * Decorador que define la ruta con la que va a ser invocada el controlador
+       * Por convención el nombre de la ruta del controlador  se define como api/[NombreRecursoPlural]
             Ejm:api/autores
-            Es decir la ruta se llame igual al prefijo del controlador
-     -> No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta 
+       * [Route("api/[controller]")] -> ASP.Net Core, Reemplaza [controller] por el prefijo del nombre del archivo del controlador; es decir si se llama el archivo AutoresController, la ruta quedaria como api/Autores
+```
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace WebApiAutores.Controllers
+{
+   [ApiController]
+   [Route("api/[controller]")]
+   public class AutoresController : ControllerBase 
+   {
+       ...Codigo
+   }
+}
+```
+  * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta
+ 
+  * 
+  * 
+  * 
+  * 
+
+
+  * 
+
+
      -> Anexar un segmento de URL al Api: Agrega a la ruta del controlador  
         Ejm: [HttpGet("first")] ->api/autores/first
         > Nota:
