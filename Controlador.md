@@ -179,14 +179,3 @@ async public Task<ActionResult<Autor>> GetFirstAutor()
             # FromServices => Desde un service interno
             # FromForm => Cuando viene con el tipo de contenido application/x-www-url-formencoded;
                         Se utiliza cuando querramos recibir archivos desde nuestros clientes Img, Pdf, Word, etc
-
-    Principio Solid -> Responsabilidad Única
-
-
-    RESPONSABILIDAD DEL SERVICE
-        > Logica de negocio 
-
-    REPONSABILIDAD DLE REPOSITORY
-        > Realizar transacciones con la BD 
-
-     */
