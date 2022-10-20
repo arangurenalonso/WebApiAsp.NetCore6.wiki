@@ -16,7 +16,7 @@
 
 ![image](https://user-images.githubusercontent.com/69709834/196553764-d5c22571-0d61-4173-99e3-3ac08e5c67ea.png)
 
-  *  Para aplicación WebApi donde no haya vistas, debemos configurar el service el método de extensión AddControllers()
+  *  Para aplicación WebApi donde no haya vistas, debemos configurar el método de extensión AddControllers() en el service
      * El método se agregar en la clase StartUp o Program dependiendo de la configuración que se tenga.
      * El método AddController registra todo lo que se necesita para el desarrollo de API web. 
        * Controllers 
