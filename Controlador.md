@@ -126,7 +126,7 @@ async public Task<ActionResult<Autor>> GetFirstAutor()
     * Para cambiar el segmento de URL se debe de agregar el "/" previo a la definición de la ruta en el decorador del método HTTP
 ![image](https://user-images.githubusercontent.com/69709834/197002660-faf25266-1ab4-408d-96bf-6b4ab19a2aef.png)
   * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta
-
+![image](https://user-images.githubusercontent.com/69709834/197237323-3451c611-7dd8-4bb0-a2db-98bfa0696074.png)
   * Variables de Ruta (PathParams)
     * Agregar variable definiendolo como un segmento de URL
     * Definir una PathParam
