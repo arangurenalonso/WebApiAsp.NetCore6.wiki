@@ -11,12 +11,13 @@
   * Coordinar el procesamiento de dicha petición
 
 * Reglas de Ruteo
-  * Permite Mapear una ruta con un EndPoint; Los controladores usan el [middleware] de enrutamiento para buscar coincidencias con las direcciones URL de las solicitudes entrantes y asignarlas a [acciones]
+  * Permite Mapear una ruta con un EndPoint; Los controladores usan el [middleware] de enrutamiento para buscar coincidencias con la Ruta de las solicitudes entrante y el método HTTP de la petición
   * Cuando hacemos una petición HTTP hacia nuestro WebApi, ASP.Net Core sabe que endpoint ejecutar mediante la ruta y el método definido por el cliente.
     * EndPoint -> Método de un controlador
       *  Método de un controlador que se ejecuta en respuesta a una petición HTTP realizada por el cliente hacia la ruta definida por el controlador
     * Método HTTP [Get, Post, Put, Delete, etc].
   * Ejemplo: Si el cliente ha hecho una petición get hacia la ruta api/Autores se ejecuta el siguiente endpoint
+    * Ruta: Segmento de URL posterior al dominio
           
 ![image](https://user-images.githubusercontent.com/69709834/196556748-1520d1eb-97a8-4f8e-8ec7-688082bf50a1.png)
 
