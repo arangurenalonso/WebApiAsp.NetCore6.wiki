@@ -124,27 +124,25 @@ async public Task<ActionResult<Autor>> GetFirstAutor()
   * Sobreescribir segmento de ruta
     * Para cambiar el segmento de URL se debe de agregar el "/" previo a la definición de la ruta en el decorador del método HTTP
 ![image](https://user-images.githubusercontent.com/69709834/197002660-faf25266-1ab4-408d-96bf-6b4ab19a2aef.png)
-
-
   * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta
 
+  * Variables de Ruta (PathParams)
+    * Agregar variable definiendolo como un segmento de URL
+    * Definir una PathParam
+      1. En la definición de la ruta tanto en el decorador Route o en el Decorador del método HTTP, colocamos entre llaves el nombre de la variable seguido de ':' y definimos el tipo de dato
+      2. En el método; definimos un parámetro que va a recibir dicha variable, este parámetro debe tener el mismo nombre que el nombre definido para el PathParam en el paso anterior
+![image](https://user-images.githubusercontent.com/69709834/197212616-cbdf779b-5b8d-4522-819a-590e908d41d4.png)
 
+    * Mandar Varios PathParams
+      * Para mandar varios parametros deben estar separados por un '/' 
+![image](https://user-images.githubusercontent.com/69709834/197218380-2b6d8471-d690-43e6-b56d-6de8fe23dc34.png)
+    * PathParams Opcional
+      * Para hacer un parámetro de ruta opcional se colocal el signo de interrogación '?' al final de la definición de la ruta 
+    * PathParam con valor por defecto
+      * Coloco el signo igual y lo igualo a la variable de ruta
 
   * 
-  * 
-  * 
 
-
-  * 
-
-
-     -> 
-    -> Variables de Ruta
-        # PathParams 
-          > Agregar variable definiendolo como un segmento de URL colocado entre llaves y agregando el tipo de dato
-          > Dentro de los parametros del método definimos un parametro con el mismo nombre de la variable de ruta
-          Ejm:
-            [HttpDelete("{id:int}")] async public Task<ActionResult> Delete( int id)
           > Mandar Varios parametros: Para mandar varios parametros deben estar separador por /
           Ejm:
             [HttpGet("{id:int}/{param2}")] async public Task<ActionResult<Autor>> FindById(int id,string param2)
@@ -154,6 +152,7 @@ async public Task<ActionResult<Autor>> GetFirstAutor()
           > Variable con valor por defecto: Coloco el signo igual y lo igualo a la variable de ruta
           Ejm:
             [HttpGet("{id:int}/{param2=persona}")] async public Task<ActionResult<Autor>> FindById(int id,string? param2)
+
     -> Tipos de datos de retorno
         # Tipo Especifico: Cualquier tipo de dato que no sea ActionResult ni IActionResult
             public List<Autor> Get(){}
