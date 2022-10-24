@@ -1,3 +1,35 @@
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet]
+        async public Task<ActionResult<List<Autor>>> Get()
+        {
+           ...codigo
+        }        
+        [HttpPost]
+        async public Task<ActionResult> Post(Autor autor)
+        {
+            ...codigo
+        }
+        [HttpPut("{id:int}")]
+        async public Task<ActionResult> Put([FromBody]Autor autor,[FromRoute] int id)
+        {
+           ...codigo
+        }
+        [HttpDelete("{id:int}")]
+        async public Task<ActionResult> Delete( int id)
+        {
+           ...codigo
+        }
+
+    }
+}
+```
+# Sobre el controlador
 * Que es?
   * Clase que agrupa un conjunto de EndPoints de un recurso específico.
     * Recurso -> Entidad de nuestra base de datos ejemplo: Autor, Libro, Comentario, Usuario
@@ -10,7 +42,7 @@
   * Recibir peticiones HTTP realizadas hacia nuestra web api
   * Coordinar el procesamiento de dicha petición
 
-* Reglas de Ruteo
+# Reglas de Ruteo
   * Permite Mapear una ruta con un EndPoint; Los controladores usan el [middleware] de enrutamiento para buscar coincidencias con la Ruta de las solicitudes entrante y el método HTTP de la petición
   * Cuando hacemos una petición HTTP hacia nuestro WebApi, ASP.Net Core sabe que endpoint ejecutar mediante la ruta y el método definido por el cliente.
     * EndPoint -> Método de un controlador
@@ -111,21 +143,16 @@ namespace WebApiAutores.Controllers
     * En el caso que no se especifique una segmento adicional de URL, para invocar el EndPoint sería a travez de la ruta del controlador; en este caso /api/Autores
 ![image](https://user-images.githubusercontent.com/69709834/197001159-66363fb0-2376-4426-8732-54837fa1ce5f.png)
 
-  * Un EndPoint puede ser invocado por varias rutas; en este caso puede ser invocado por
-    * /api/Autores/first
-    * /api/Autores/primero
-```
-[HttpGet("first")]
-[HttpGet("primero")]
-async public Task<ActionResult<Autor>> GetFirstAutor()
-{
-    ...codigo
-}
-```
+## Invocar un endpoint por varias rutas
+  * Para invocar un endpoint por varias rutas, se debe de decorar el endpoint con el método HTTP a usar las veces que se requiera, tener en cuenta que se deben de diferenciar cada uno
+![image](https://user-images.githubusercontent.com/69709834/197589403-bacc6c19-7480-4850-b897-16eb9e4b78fe.png)
+
   * Sobreescribir segmento de ruta
     * Para cambiar el segmento de URL se debe de agregar el "/" previo a la definición de la ruta en el decorador del método HTTP
 ![image](https://user-images.githubusercontent.com/69709834/197002660-faf25266-1ab4-408d-96bf-6b4ab19a2aef.png)
-  * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta
+  * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta; es decir, si dentro del controlador tenemos varios endpoints que responden a un mismo método http debemos diferencialos:
+    * Sobreescribiendo la ruta por otra
+    * Anexar un segmento de ruta, a la ruta base del controlador definida en el decorador [Route("api/[controller]"), puede ser con una variable o con un texto definido
 ![image](https://user-images.githubusercontent.com/69709834/197237323-3451c611-7dd8-4bb0-a2db-98bfa0696074.png)
   * Variables de Ruta (PathParams)
     * Agregar variable definiendolo como un segmento de URL
@@ -139,6 +166,7 @@ async public Task<ActionResult<Autor>> GetFirstAutor()
 ![image](https://user-images.githubusercontent.com/69709834/197218380-2b6d8471-d690-43e6-b56d-6de8fe23dc34.png)
     * PathParams Opcional
       * Para hacer un parámetro de ruta opcional se colocal el signo de interrogación '?' al final de la definición de la ruta 
+<>>>>
     * PathParam con valor por defecto
       * Coloco el signo igual y lo igualo a la variable de ruta
 
