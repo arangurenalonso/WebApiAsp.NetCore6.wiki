@@ -154,10 +154,12 @@ namespace WebApiAutores.Controllers
 
 ## Mandar Varios PathParams
 <p>Para mandar varios parametros deben estar separados por un '/' .</p>      
+
 ![image](https://user-images.githubusercontent.com/69709834/197218380-2b6d8471-d690-43e6-b56d-6de8fe23dc34.png)
 
 ## PathParams Opcional
 <p>Para hacer un parámetro de ruta opcional se colocal el signo de interrogación '?' al final de la definición de la ruta.</p>
+
 ```
 namespace WebApiAutores.Controllers
 { 
@@ -177,6 +179,7 @@ namespace WebApiAutores.Controllers
 
 ## PathParam con valor por defecto
 <p>Coloco el signo igual y lo igualo a la variable de ruta.</p>
+
 ```
 namespace WebApiAutores.Controllers
 { 
