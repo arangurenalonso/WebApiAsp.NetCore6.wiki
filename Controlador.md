@@ -6,26 +6,11 @@ namespace WebApiAutores.Controllers
     public class AutoresController : ControllerBase 
     {
         [HttpGet]
-        async public Task<ActionResult<List<Autor>>> Get()
+        [HttpGet("{param1}/{param2=Claudia}")] 
+        async public Task<ActionResult<List<Autor>>> Get(string param1, string param2)
         {
            ...codigo
-        }        
-        [HttpPost]
-        async public Task<ActionResult> Post(Autor autor)
-        {
-            ...codigo
-        }
-        [HttpPut("{id:int}")]
-        async public Task<ActionResult> Put([FromBody]Autor autor,[FromRoute] int id)
-        {
-           ...codigo
-        }
-        [HttpDelete("{id:int}")]
-        async public Task<ActionResult> Delete( int id)
-        {
-           ...codigo
-        }
-
+        }      
     }
 }
 ```
@@ -160,43 +145,110 @@ namespace WebApiAutores.Controllers
 * La definición de una variable de ruta (PathParm) se realiza en el segmento de ruta, puede ser en:
   * En la definición de ruta del controlador 
   * En la definición de ruta del endpoint 
-* Pasos para definir una variable de ruta (PathParm)
-  1. Colocamos entre llaves el nombre de la variable. En el caso que se quisiera agregar el tipo de dato de la variable de ruta; seguido al nombre de la variable se coloca el operador ':' y luego definimos el tipo de dato
+* Pasos para definir una variable de ruta
+  1. Colocamos entre llaves el nombre de la variable. 
+      * En el caso que se quisiera tener rutas más específicas por tipo de dato (restringir por tipo de dato), debemos especificar el tipo de dato que va a recibir; para ello, en la ruta seguido del nombre de la variable de ruta agregamos el operador ':' y luego definimos el tipo de dato 
   2. Además en el método; definimos un parámetro para que reciba dicha variable, este parámetro debe tener el mismo nombre que el nombre definido para el PathParam en el paso anterior
 
 ![image](https://user-images.githubusercontent.com/69709834/197212616-cbdf779b-5b8d-4522-819a-590e908d41d4.png)
 
 ## Mandar Varios PathParams
-<p>Para mandar varios parametros deben estar separados por un '/' .</p>
-      
+<p>Para mandar varios parametros deben estar separados por un '/' .</p>      
 ![image](https://user-images.githubusercontent.com/69709834/197218380-2b6d8471-d690-43e6-b56d-6de8fe23dc34.png)
+
 ## PathParams Opcional
 <p>Para hacer un parámetro de ruta opcional se colocal el signo de interrogación '?' al final de la definición de la ruta.</p>
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet]
+        [HttpGet("{param1}/{param2?}")] 
+        async public Task<ActionResult<List<Autor>>> Get(string param1, string param2)
+        {
+           ...codigo
+        }      
+    }
+}
+```
 
 ## PathParam con valor por defecto
 <p>Coloco el signo igual y lo igualo a la variable de ruta.</p>
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet]
+        [HttpGet("{param1}/{param2=Claudia}")] 
+        async public Task<ActionResult<List<Autor>>> Get(string param1, string param2)
+        {
+           ...codigo
+        }      
+    }
+}
+```
+# Tipos de Datos de Retorno
+## Tipo Especifico
+<p>Permite retornar un tipo específico como: string, int, Autor, Libro, etc. es decir cualquier tipo de dato que no sea ActionResult ni IActionResult</p>
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet]
+        async public Task<List<Autor>> Get()
+        {
+           ...codigo
+        }      
+    }
+}
+```
+## IActionResult 
+<p>Solo puede retornar clases que implemente la clase ActionResult ejemplo Ok(), NotFound(),return BadRequest(), etc.</p>
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet]
+        async public Task<IActionResult> Get()
+        {
+           ...codigo;
+        }      
+    }
+}
+```
+## ActionResult<T> 
+<p>Permite retonar un tipo específico de dato o cualquier clases que sea derivada de IActionResult/ActionResult </p>
+* De preferencia utilizar este tipo de retorno; por la flexibilidad que tiene.
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet]
+        async public Task<ActionResult<List<Autor>>> Get()
+        {
+           ...codigo;
+        }      
+    }
+}
+```
 
 
-  * 
 
-          > Mandar Varios parametros: Para mandar varios parametros deben estar separador por /
-          Ejm:
-            [HttpGet("{id:int}/{param2}")] async public Task<ActionResult<Autor>> FindById(int id,string param2)
-          > Variable opcional: Coloco el signo de interrogación
-          Ejm:
-            [HttpGet("{id:int}/{param2?}")] async public Task<ActionResult<Autor>> FindById(int id,string? param2)
-          > Variable con valor por defecto: Coloco el signo igual y lo igualo a la variable de ruta
-          Ejm:
-            [HttpGet("{id:int}/{param2=persona}")] async public Task<ActionResult<Autor>> FindById(int id,string? param2)
-
-    -> Tipos de datos de retorno
-        # Tipo Especifico: Cualquier tipo de dato que no sea ActionResult ni IActionResult
-            public List<Autor> Get(){}
-        # ActionResult<T> -> De Preferencia para retornar el tipo de dato que deseo
-            async public Task<ActionResult<List<Autor>>> Get()
-        # IActionResult -> Solo puede retornar cualquier cosa que implemente IActionResult ejemplo Ok(autor)
-            async public IActionResult Get()
-        Nota: NotFound(), Ok(), etc heredan de ActionResult
 
     -> ModelBinding
         > Permite mapear datos de una petición Http a los parametros de un endpoint
