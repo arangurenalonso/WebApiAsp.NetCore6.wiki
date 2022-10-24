@@ -239,22 +239,102 @@ namespace WebApiAutores.Controllers
 }
 ```
 
+# ModelBinding
+<p>Permite mapear datos de una petición Http a los parametros de un endpoint</p>
 
+<p>Utilizamos decoradores para especificar de donde voy a mapear (obtener) los datos de la petición</p>
 
+## FromRoute
+<p>Mapea las variables de ruta</p>
 
-    -> ModelBinding
-        > Permite mapear datos de una petición Http a los parametros de un endpoint
-            Ejm:
-                [HttpPut("{id:int}")] async public Task<ActionResult> Put(Autor autor, int id)
-        > Especificar de donde voy a mapear los datos; 
-            # FromBody=> Cuerpo de la petición
-            # FromRoute=> Como variable de ruta https://localhost:7092/api/Autores/Alonso
-                Ejm:
-                    [HttpPut("{id:int}")] async public Task<ActionResult> Put([FromBody]Autor autor,[FromRoute] int id)
-            # FromQuery=> Desde un queryparam https://localhost:7092/api/Autores?nombre=Alonso, 
-                Ejm:
-                    [HttpGet] async public Task<ActionResult<List<Autor>>> Get([FromQuery] string? nombre)
-            # FromHeader => Desde la cabecera de la petición como authorization
-            # FromServices => Desde un service interno
-            # FromForm => Cuando viene con el tipo de contenido application/x-www-url-formencoded;
-                        Se utiliza cuando querramos recibir archivos desde nuestros clientes Img, Pdf, Word, etc
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet("{id:int}")]
+        async public Task<ActionResult<List<Autor>>> Get([FromRoute] int id)
+        {
+           ...codigo;
+        }      
+    }
+}
+```
+## FromQuery
+<p>Mapea los QueryParams especificado</p>
+
+<p>Desde un queryparam https://localhost:7092/api/Autores?nombre=Alonso,</p>
+
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet]
+        async public Task<ActionResult<List<Autor>>> Get([FromQuery] string? nombre)
+        {
+           ...codigo;
+        }      
+    }
+}
+```
+## FromBody
+<p>Mapea el Json Pasado desde el body</p>
+
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpPut("{id:int}")]
+        async public Task<ActionResult> Put([FromRoute] int id,[FromBody]Autor autor)
+        {
+           ...codigo;
+        }      
+    }
+}
+```
+## FromHeader 
+<p>Mapea las variables desde la cabecera de la petición como authorization </p>
+
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpGet]
+        async public Task<ActionResult<List<Autor>>> Get([FromHeader] authorization)
+        {
+           ...codigo;
+        }      
+    }
+}
+```
+## FromForm 
+<p>Mapea las variables definidas como el tipo de contenido application/x-www-url-formencoded</p>
+
+<p>Se utiliza cuando querramos recibir archivos desde nuestros clientes Img, Pdf, Word, etc</p>
+
+```
+namespace WebApiAutores.Controllers
+{ 
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AutoresController : ControllerBase 
+    {
+        [HttpPost]
+        async public Task<ActionResult> Post([FromBody]Autor autor,[FromForm] img)
+        {
+           ...codigo;
+        }      
+    }
+}
+```
