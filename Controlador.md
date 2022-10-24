@@ -140,7 +140,7 @@ namespace WebApiAutores.Controllers
     * El segmento de la URL se agrega dentro de decorador del método HTTP Ejm: [HttpGet("first")].
       * la Ruta para invocar al EndPoint sería /api/Autores/first 
 ![image](https://user-images.githubusercontent.com/69709834/196992953-f087c594-d61d-4a9d-a399-061c54aa2d8b.png)
-    * En el caso que no se especifique una segmento adicional de URL, para invocar el EndPoint sería a travez de la ruta del controlador; en este caso /api/Autores
+    * Si queremos usar la ruta del controlador directamente no se especifique una segmento adicional de URL, para invocar el EndPoint sería a travez de la ruta del controlador; en este caso /api/Autores
 ![image](https://user-images.githubusercontent.com/69709834/197001159-66363fb0-2376-4426-8732-54837fa1ce5f.png)
 
 ## Invocar un endpoint por varias rutas
@@ -154,21 +154,28 @@ namespace WebApiAutores.Controllers
     * Sobreescribiendo la ruta por otra
     * Anexar un segmento de ruta, a la ruta base del controlador definida en el decorador [Route("api/[controller]"), puede ser con una variable o con un texto definido
 ![image](https://user-images.githubusercontent.com/69709834/197237323-3451c611-7dd8-4bb0-a2db-98bfa0696074.png)
-  * Variables de Ruta (PathParams)
-    * Agregar variable definiendolo como un segmento de URL
-    * Definir una PathParam
-      1. En la definición de la ruta tanto en el decorador Route o en el Decorador del método HTTP, colocamos entre llaves el nombre de la variable seguido de ':' y definimos el tipo de dato
-      2. En el método; definimos un parámetro que va a recibir dicha variable, este parámetro debe tener el mismo nombre que el nombre definido para el PathParam en el paso anterior
+
+# Variables de Ruta (PathParams)
+## Definir un PathParam
+* La definición de una variable de ruta (PathParm) se realiza en el segmento de ruta, puede ser en:
+  * En la definición de ruta del controlador 
+  * En la definición de ruta del endpoint 
+* Pasos para definir una variable de ruta (PathParm)
+  1. Colocamos entre llaves el nombre de la variable. En el caso que se quisiera agregar el tipo de dato de la variable de ruta; seguido al nombre de la variable se coloca el operador ':' y luego definimos el tipo de dato
+  2. Además en el método; definimos un parámetro para que reciba dicha variable, este parámetro debe tener el mismo nombre que el nombre definido para el PathParam en el paso anterior
+
 ![image](https://user-images.githubusercontent.com/69709834/197212616-cbdf779b-5b8d-4522-819a-590e908d41d4.png)
 
-    * Mandar Varios PathParams
-      * Para mandar varios parametros deben estar separados por un '/' 
+## Mandar Varios PathParams
+<p>Para mandar varios parametros deben estar separados por un '/' .</p>
+      
 ![image](https://user-images.githubusercontent.com/69709834/197218380-2b6d8471-d690-43e6-b56d-6de8fe23dc34.png)
-    * PathParams Opcional
-      * Para hacer un parámetro de ruta opcional se colocal el signo de interrogación '?' al final de la definición de la ruta 
-<>>>>
-    * PathParam con valor por defecto
-      * Coloco el signo igual y lo igualo a la variable de ruta
+## PathParams Opcional
+<p>Para hacer un parámetro de ruta opcional se colocal el signo de interrogación '?' al final de la definición de la ruta.</p>
+
+## PathParam con valor por defecto
+<p>Coloco el signo igual y lo igualo a la variable de ruta.</p>
+
 
   * 
 
