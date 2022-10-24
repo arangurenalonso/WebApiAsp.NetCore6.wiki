@@ -1,4 +1,6 @@
-# 
+# Reglas de validación a Nivel de Modelo
+
+
 
 
 # 
