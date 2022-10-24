@@ -220,6 +220,8 @@ namespace WebApiAutores.Controllers
 ## IActionResult 
 <p>Solo puede retornar clases que implemente la clase ActionResult ejemplo Ok(), NotFound(),return BadRequest(), etc.</p>
 
+* No puedes controlar el tipo de dato de retorno, solo se especifica el estado
+
 ```
 namespace WebApiAutores.Controllers
 { 
@@ -238,6 +240,7 @@ namespace WebApiAutores.Controllers
 
 ## ActionResult<T> 
 <p>Permite retonar un tipo específico de dato o cualquier clases que sea derivada de IActionResult/ActionResult </p>
+
 * De preferencia utilizar este tipo de retorno; por la flexibilidad que tiene.
 
 ```
