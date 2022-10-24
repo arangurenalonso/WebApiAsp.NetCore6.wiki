@@ -1,21 +1,5 @@
-```
-namespace WebApiAutores.Controllers
-{ 
-    [ApiController]
-    [Route("api/[controller]")]
-    public class AutoresController : ControllerBase 
-    {
-        [HttpGet]
-        [HttpGet("{param1}/{param2=Claudia}")] 
-        async public Task<ActionResult<List<Autor>>> Get(string param1, string param2)
-        {
-           ...codigo
-        }      
-    }
-}
-```
 # Sobre el controlador
-* Que es?
+##  Que es?
   * Clase que agrupa un conjunto de EndPoints de un recurso específico.
     * Recurso -> Entidad de nuestra base de datos ejemplo: Autor, Libro, Comentario, Usuario
   * Los controladores por convención van en una carpeta Controllers
@@ -23,22 +7,11 @@ namespace WebApiAutores.Controllers
 
 ![image](https://user-images.githubusercontent.com/69709834/196553764-d5c22571-0d61-4173-99e3-3ac08e5c67ea.png)
 
-* Responsabilidad del controlador
+## Responsabilidad del controlador
   * Recibir peticiones HTTP realizadas hacia nuestra web api
   * Coordinar el procesamiento de dicha petición
 
-# Reglas de Ruteo
-  * Permite Mapear una ruta con un EndPoint; Los controladores usan el [middleware] de enrutamiento para buscar coincidencias con la Ruta de las solicitudes entrante y el método HTTP de la petición
-  * Cuando hacemos una petición HTTP hacia nuestro WebApi, ASP.Net Core sabe que endpoint ejecutar mediante la ruta y el método definido por el cliente.
-    * EndPoint -> Método de un controlador
-      *  Método de un controlador que se ejecuta en respuesta a una petición HTTP realizada por el cliente hacia la ruta definida por el controlador
-    * Método HTTP [Get, Post, Put, Delete, etc].
-  * Ejemplo: Si el cliente ha hecho una petición get hacia la ruta api/Autores se ejecuta el siguiente endpoint
-    * Ruta: Segmento de URL posterior al dominio
-          
-![image](https://user-images.githubusercontent.com/69709834/196556748-1520d1eb-97a8-4f8e-8ec7-688082bf50a1.png)
-
-
+## Implementar Controllador WebApi
   *  Para aplicación WebApi donde no haya vistas, debemos configurar el método de extensión AddControllers() en el service
      * El método se agregar en la clase StartUp o Program dependiendo de la configuración que se tenga.
      * El método AddController registra todo lo que se necesita para el desarrollo de API web. 
@@ -60,31 +33,17 @@ namespace WebApiAutores
         }
 }
 ```
-  * Estructura básica para una clase Controller
-    1. Extender de ControllerBase: Para que una clase sea considerada como Controlador para ApiRest.
-    2. [ApiController]: Decorador que permite realizar validaciones automáticas respecto a la data recibida en nuestor controlador
-    3. [Route("api/autores")] 
-       * Decorador que define la ruta con la que va a ser invocada el controlador
-       * Por convención el nombre de la ruta del controlador  se define como api/[NombreRecursoPlural]
+
+##  Estructura básica para una clase Controller
+
+1. ControllerBase: Clase que extiende los controladores para que sea considerada como Controlador para ApiRest.
+2. [ApiController]: Decorador que permite realizar validaciones automáticas respecto a la data recibida en nuestor controlador
+3. [Route("api/autores")] 
+    * Decorador que define la ruta con la que va a ser invocada el controlador
+    * Por convención el nombre de la ruta del controlador  se define como api/[NombreRecursoPlural]
             Ejm:api/autores
-       * [Route("api/[controller]")] -> ASP.Net Core, Reemplaza [controller] por el prefijo del nombre del archivo del controlador; es decir si se llama el archivo AutoresController, la ruta quedaria como api/Autores
-```
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-
-namespace WebApiAutores.Controllers
-{
-   [ApiController]
-   [Route("api/[controller]")]
-   public class AutoresController : ControllerBase 
-   {
-       ...Codigo
-   }
-}
-```
-
-* Decoradores para definir los métodos HTTP
-  * Cada decorador va a representar un método HTTP; Entre los principales decoradores tenemos
+    * [Route("api/[controller]")] -> ASP.Net Core, Reemplaza [controller] por el prefijo del nombre del archivo del controlador; es decir si se llama el archivo AutoresController, la ruta quedaria como api/Autores
+4. Decoradores para definir los métodos HTTP; cada decorador representar un método HTTP; Entre los principales decoradores tenemos
     1. [HttpGet]    -> Obtener registro
     2. [HttpPost]   -> Crear registro
     3. [HttpPut]    -> Actualizar registro
@@ -121,20 +80,41 @@ namespace WebApiAutores.Controllers
     }
 }
 ```
-  * Anexar un segmento de URL al Api (Agregar a la ruta del controlador un segmento de URL)
-    * El segmento de la URL se agrega dentro de decorador del método HTTP Ejm: [HttpGet("first")].
-      * la Ruta para invocar al EndPoint sería /api/Autores/first 
-![image](https://user-images.githubusercontent.com/69709834/196992953-f087c594-d61d-4a9d-a399-061c54aa2d8b.png)
-    * Si queremos usar la ruta del controlador directamente no se especifique una segmento adicional de URL, para invocar el EndPoint sería a travez de la ruta del controlador; en este caso /api/Autores
+# Reglas de Ruteo
+  * Permite Mapear una ruta con un EndPoint; Los controladores usan el [middleware] de enrutamiento para buscar coincidencias con la Ruta de las solicitudes entrante y el método HTTP de la petición
+  * Cuando hacemos una petición HTTP hacia nuestro WebApi, ASP.Net Core sabe que endpoint ejecutar mediante la ruta y el método definido por el cliente.
+    * EndPoint -> Método de un controlador
+      *  Método de un controlador que se ejecuta en respuesta a una petición HTTP realizada por el cliente hacia la ruta definida por el controlador
+    * Método HTTP [Get, Post, Put, Delete, etc].
+  * Ejemplo: Si el cliente ha hecho una petición get hacia la ruta api/Autores se ejecuta el siguiente endpoint
+    * Ruta: Segmento de URL posterior al dominio
+          
+![image](https://user-images.githubusercontent.com/69709834/196556748-1520d1eb-97a8-4f8e-8ec7-688082bf50a1.png)
+## Ruta por defecto (Ruta del controlador)
+
+* La ruta por defecto es la definida en el decorador [Route("api/autores")] del controlador
+* Si queremos usar la ruta del controlador directamente, no se especifica el segmento de ruta en el decorador del método 
+
 ![image](https://user-images.githubusercontent.com/69709834/197001159-66363fb0-2376-4426-8732-54837fa1ce5f.png)
 
-## Invocar un endpoint por varias rutas
+## Anexar un segmento de URL al Api 
+
+* Agregar a la ruta del controlador un segmento de URL adicional
+    * El segmento de la URL se agrega dentro de decorador del método HTTP Ejm: [HttpGet("first")].
+
+![image](https://user-images.githubusercontent.com/69709834/196992953-f087c594-d61d-4a9d-a399-061c54aa2d8b.png)
+    
+## Invocar un endpoint con varias rutas
   * Para invocar un endpoint por varias rutas, se debe de decorar el endpoint con el método HTTP a usar las veces que se requiera, tener en cuenta que se deben de diferenciar cada uno
+
 ![image](https://user-images.githubusercontent.com/69709834/197589403-bacc6c19-7480-4850-b897-16eb9e4b78fe.png)
 
-  * Sobreescribir segmento de ruta
-    * Para cambiar el segmento de URL se debe de agregar el "/" previo a la definición de la ruta en el decorador del método HTTP
+## Sobreescribir segmento de ruta
+
+* Para cambiar el segmento de URL se debe de agregar el "/" previo a la definición de la ruta en el decorador del método HTTP
+
 ![image](https://user-images.githubusercontent.com/69709834/197002660-faf25266-1ab4-408d-96bf-6b4ab19a2aef.png)
+
   * No puedes tener 2 endpoint que responden al mismo método Http con la misma ruta; es decir, si dentro del controlador tenemos varios endpoints que responden a un mismo método http debemos diferencialos:
     * Sobreescribiendo la ruta por otra
     * Anexar un segmento de ruta, a la ruta base del controlador definida en el decorador [Route("api/[controller]"), puede ser con una variable o con un texto definido
