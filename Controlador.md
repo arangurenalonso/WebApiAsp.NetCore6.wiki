@@ -197,6 +197,7 @@ namespace WebApiAutores.Controllers
 # Tipos de Datos de Retorno
 ## Tipo Especifico
 <p>Permite retornar un tipo específico como: string, int, Autor, Libro, etc. es decir cualquier tipo de dato que no sea ActionResult ni IActionResult</p>
+
 ```
 namespace WebApiAutores.Controllers
 { 
@@ -215,6 +216,7 @@ namespace WebApiAutores.Controllers
 
 ## IActionResult 
 <p>Solo puede retornar clases que implemente la clase ActionResult ejemplo Ok(), NotFound(),return BadRequest(), etc.</p>
+
 ```
 namespace WebApiAutores.Controllers
 { 
@@ -234,6 +236,7 @@ namespace WebApiAutores.Controllers
 ## ActionResult<T> 
 <p>Permite retonar un tipo específico de dato o cualquier clases que sea derivada de IActionResult/ActionResult </p>
 * De preferencia utilizar este tipo de retorno; por la flexibilidad que tiene.
+
 ```
 namespace WebApiAutores.Controllers
 { 
