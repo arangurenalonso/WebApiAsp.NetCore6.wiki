@@ -193,6 +193,7 @@ namespace WebApiAutores.Controllers
     }
 }
 ```
+
 # Tipos de Datos de Retorno
 ## Tipo Especifico
 <p>Permite retornar un tipo específico como: string, int, Autor, Libro, etc. es decir cualquier tipo de dato que no sea ActionResult ni IActionResult</p>
