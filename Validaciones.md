@@ -1,5 +1,11 @@
+# 
 
-     -> Validación a nivel de controlador
+
+# 
+
+
+# Validación a nivel de controlador
+
         > Son Validaciones que necesitas una conexción con la BD, para poder ejecutarlas; por ejemplo:
           Validar que 2 autores tengan el mismo nombre
 
