@@ -27,8 +27,8 @@
 * Valida si el valor del campo se encuentra entre un rango
 * Aplica para rango int, double y fecha
 ```
-[Range(10, 1000, ErrorMessage = "Value for {0} must be between {1} and {2}.")]
-[Range(typeof(DateTime), "1/2/2004", "3/4/2004", ErrorMessage = "Value for {0} must be between {1} and {2}")]
+[Range(10, 1000, ErrorMessage = "El valor del campo {0} debe estar dentro del rango {1} y {2}.")]
+[Range(typeof(DateTime), "1/2/2004", "3/4/2004", ErrorMessage = "El valor del campo {0} debe estar dentro del rango {1} y {2}.")]
 ```
 
 ## 
