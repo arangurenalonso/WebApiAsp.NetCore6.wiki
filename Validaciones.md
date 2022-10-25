@@ -9,12 +9,27 @@
 ##  [Required]
 * Indica que el campo nombre es requerido; es decir valida que dentro del cuerpo de la petición esté incluido el campo nombre.
 * En cada propiedad donde se aplique el decorador [Required]; EntityFramework crea la columna de la tabla en la base de datos como un campo NOT NULL
-* Propiedades => [Required(ErrorMessage = "Campo {0} es requerido",AllowEmptyStrings =false)] 
+* Propiedades
+```
+[Required(ErrorMessage = "Campo {0} es requerido",AllowEmptyStrings =false)] 
+```
 
 ## [StringLength]
-* Valida el máximo números de caracteres de un campo
-* EntityFramework setea el tamaño de la columna de la tabla de la base de datos (nvarchar SQL Server)
-* Propiedades => [StringLength(maximumLength: 50,MinimumLength =5, ErrorMessage = ("El campo {0} no debe tener más de {1} caracteres"))]
+* Valida el máximo y mínimo números de caracteres de un campo
+* EntityFramework setea el tamaño de la columna (nvarchar SQL Server) de la tabla de la base de datos 
+* Solo aplica para campo String
+* Propiedades 
+```
+[StringLength(maximumLength: 120, MinimumLength =5, ErrorMessage = ("El campo {0} no debe tener más de {1} caracteres ni menos de {2}"))]
+```
+
+## [Range]
+* Valida si el valor del campo se encuentra entre un rango
+* Aplica para rango int, double y fecha
+```
+[Range(10, 1000, ErrorMessage = "Value for {0} must be between {1} and {2}.")]
+[Range(typeof(DateTime), "1/2/2004", "3/4/2004", ErrorMessage = "Value for {0} must be between {1} and {2}")]
+```
 
 ## 
    /*
