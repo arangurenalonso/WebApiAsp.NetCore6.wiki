@@ -1,8 +1,35 @@
+# Clases a importar
+
+* using System.ComponentModel.DataAnnotations;
+* using System.ComponentModel.DataAnnotations.Schema;
+
 # Reglas de validación a Nivel de Modelo
+<p>Validaciones que se realizan a las entidades</p>
 
+##  [Required]
+* Indica que el campo nombre es requerido; es decir valida que dentro del cuerpo de la petición esté incluido el campo nombre.
+* En cada propiedad donde se aplique el decorador [Required]; EntityFramework crea la columna de la tabla en la base de datos como un campo NOT NULL
+* Propiedades => [Required(ErrorMessage = "Campo {0} es requerido",AllowEmptyStrings =false)] 
 
+## [StringLength]
+* Valida el máximo números de caracteres de un campo
+* EntityFramework setea el tamaño de la columna de la tabla de la base de datos (nvarchar SQL Server)
+* Propiedades => [StringLength(maximumLength: 50,MinimumLength =5, ErrorMessage = ("El campo {0} no debe tener más de {1} caracteres"))]
 
-
+## 
+   /*
+    Validación de Modelo 
+        -> Decoradores
+            > [NotMapped]: Para tener propiedades pero que no sea considerado dentro de nuestra tabla en la BD
+            > [Range(18,120)]
+            > [CreditCard]
+            > [Url]
+     -> Validación a Nivel de Modelo
+        Validación que convina distintas propiedades de la Entidad
+        > Implementar la Interfaz IValidatableObject
+        NOTA IMPORTANTE:
+        - Para que se ejecuta las reglas de validación de Modelo, debe pasar todas las reglas de valiadación de Atributo
+     */
 # 
 
 
