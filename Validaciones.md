@@ -32,6 +32,14 @@
 ```
 
 ## 
+
+```
+public string Password { get; set; }
+
+[Compare("Password", ErrorMessage = "{1} and {0} do not match")] -> "Password and Confirm Password do not match"
+[NotMapped]
+public string ConfirmPassword { get; set; }
+```
    /*
     Validación de Modelo 
         -> Decoradores
