@@ -64,8 +64,11 @@ add-migration <nombre migracion>
 ```
 reverse-migration
 ```
-
-
+### Actualizar los cambios en la BD
+* Ejectua un push a la BD
+```
+update-database
+```
 
 
 
