@@ -1,5 +1,5 @@
 # Sobre el controlador
-##  Que es?
+##  Definición
   * Clase que agrupa un conjunto de EndPoints de un recurso específico.
     * Recurso -> Entidad de nuestra base de datos ejemplo: Autor, Libro, Comentario, Usuario
   * Los controladores por convención van en una carpeta Controllers
