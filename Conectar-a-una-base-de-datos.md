@@ -30,7 +30,7 @@
   1. Nomble de la clase: Por convención el nombre de la clase es ApplicationDbContext
   2. Esta clase extiende de DbContext del paquete Microsoft.EntityFrameworkCore 
   3. Mediante el constructor hacemos que se pueda inyectar la clase mediante inyecciòn de dependencia y asi la podemos usar
-  4 Por cada modelo que equivale a una tabla en la Base de datos, debemso agregarlo en la clase
+  4. Por cada modelo que equivale a una tabla en la Base de datos, debemso agregarlo en la clase
 
 ![image](https://user-images.githubusercontent.com/69709834/210184880-8b942424-3db7-40d4-8120-295b830fc60e.png)
 
