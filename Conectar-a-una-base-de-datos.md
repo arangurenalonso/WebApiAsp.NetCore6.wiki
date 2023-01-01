@@ -6,9 +6,9 @@
   * Nombre de la BD
   * Usuario
   * Contraseña 
-## Configurar la Cadena de Conexión a la BD en el proyecto
-1. La cadena de Conexión se configura en el archivo appsettings.json
-2. Escribir la cadena de conexión
+## Cadena de Conexión
+1. La cadena de Conexión se especifica en el archivo appsettings.json
+* Escribir la cadena de conexión
 ```
 {
   "ConnectionStrings": {
@@ -16,6 +16,11 @@
   },
 }
 ```
+2. Configuramos la cadena de conexión en el proyecto
+* La configuración se realiza en el archivo Program.cs
+
+![image](https://user-images.githubusercontent.com/69709834/210185191-38495ac5-851a-420b-b0c6-1539b184d834.png)
+
 # Paquetes a instalar
 1. Microsoft.EntityFrameworkCore.SqlServer
   * Permite trabajar con la BD SqlServer
