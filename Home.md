@@ -1,5 +1,5 @@
 # Librerias
-* [Instalar Librerias]()
+* [Instalar Librerias](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Agregar-extensiones)
 # Contenido
 * [Crear Proyecto](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Crear-un-proyecto)
 * [Inyeccion de dependencia](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Inyecci%C3%B3n-de-Dependencia)
