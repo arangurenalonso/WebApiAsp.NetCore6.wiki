@@ -33,6 +33,24 @@ namespace WebApiAutores
         }
 }
 ```
+  * En .net7 y .net6 la implementación se realiza en el archivo Program.cs
+
+```
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+
+var app = builder.Build();
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
+
+```
 
 ##  Estructura básica para una clase Controller
 
@@ -337,4 +355,15 @@ namespace WebApiAutores.Controllers
         }      
     }
 }
+```
+
+## Especficar que tipo de dato va a devolver el controlador
+
+```
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [HttpGet]
+        async public Task<ActionResult<List<Autor>>> Get()
+            ...codigo;
+        }
 ```
