@@ -11,3 +11,6 @@
   * AutoMapper
   * AutoMapper.Extensions.Microsoft.DependencyInjection
 * Función: Permite trabajar con DTO
+
+# Manejar Errores
+* https://github.com/amantinband/error-or
