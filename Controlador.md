@@ -359,10 +359,12 @@ namespace WebApiAutores.Controllers
 
 ## Especficar que tipo de dato va a devolver el controlador
 
-```
+```        
+        [HttpGet]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         async public Task<ActionResult<List<Autor>>> Get()
             ...codigo;
         }
