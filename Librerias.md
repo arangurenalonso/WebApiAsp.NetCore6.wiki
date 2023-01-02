@@ -7,5 +7,7 @@
 * Función: Permite trabajar con migraciones, enviar las extenciones a la BD
 
 # AutoMapper
-* Nombre Paquete: AutoMapper
+* Paquetes: 
+  * AutoMapper
+  * AutoMapper.Extensions.Microsoft.DependencyInjection
 * Función: Permite trabajar con DTO
