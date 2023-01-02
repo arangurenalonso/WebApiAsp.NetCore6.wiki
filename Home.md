@@ -3,6 +3,7 @@
 * [Nomenclatura Convención](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Nomenclatura)
 # Librerias
 * [Instalar Librerias](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Agregar-extensiones)
+* [Liberias](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Librerias)
 # Contenido
 * [Conexión a la BD](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Conectar-a-una-base-de-datos)
 * [Modelo](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Modelo)
