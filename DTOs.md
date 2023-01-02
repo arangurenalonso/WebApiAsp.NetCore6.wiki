@@ -15,6 +15,23 @@
 1. AutoMapper
   * Permite trabajar con Dtos
 
+# Implementación
+1. Instalar el paquete AutoMapper
+2. Crear la clase Modelo
+3. Con referencia a la Clase Modelo, se crear la clase DTO 
+  * Con las propiedades que se van a exponer hacia el cliente
+  * Con las propiedades que va a recibir por parte del cliente.
+4. Crear la clase para Mapear las propiedades
+
+![image](https://user-images.githubusercontent.com/69709834/210231915-162bea8a-89b6-4f7d-b70c-de469ba525f9.png)
+
+* CreateMap:
+  * Crea un Mapeo de la clase de la izquierda a la clase de la derecha; ejemplo: CreateMap<Categoria, CategoriaDto>() -> Se crea un Mapa entre Categoría y CategoriaDTO
+* .ReverseMap()
+  * Crea un mapa de inverso; es decir de la clase de la derecha y la clase de la izquierda; en el mismo ejemplo anterior, tambien se crearía un mapa entre CategoriaDto y Categoria
+
+
+ 
 
 
 
