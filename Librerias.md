@@ -12,5 +12,12 @@
   * AutoMapper.Extensions.Microsoft.DependencyInjection
 * Función: Permite trabajar con DTO
 
+# Mapster
+* Mapster
+
+
 # Manejar Errores
 * https://github.com/amantinband/error-or
+
+# Validacion
+* Fluent validation
