@@ -33,8 +33,22 @@
   * Crea un mapa de inverso; es decir de la clase de la derecha y la clase de la izquierda; en el mismo ejemplo anterior, tambien se crearía un mapa entre CategoriaDto y Categoria
 
 
-5. Inyectarlo En el program
+5. Configuramos el AutoMapper en el Program.cs
+```
+using ApiPelicular.Mapper;
 
+var builder = WebApplication.CreateBuilder(args);
+
+//Agregamos El AutoMapper
+builder.Services.AddAutoMapper(typeof(CategoriaMapper));
+```
+
+6. Utilización del AutoMapper en nuestras clases
+   1. Inyectar el AutoMapper en la clase donde lo vamos a utilizar
+![image](https://user-images.githubusercontent.com/69709834/210237239-17b92faa-6a2a-4658-a747-157a6ab3995d.png)
+
+   2. Utilizar el Automapper
+![image](https://user-images.githubusercontent.com/69709834/210237477-5eb17718-fb73-4205-85c6-909147ef7d78.png)
 
 
 
