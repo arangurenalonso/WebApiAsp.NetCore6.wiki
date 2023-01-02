@@ -17,6 +17,7 @@
 ![image](https://user-images.githubusercontent.com/69709834/210188064-a5a55cc4-26ac-407c-bd2e-638e7da2c1ed.png)
 2) Definimos la interfaz Repository
 * Por cada modelo creamos la interfaz especificando los métodos que vamos a utilizar para desarrollar acciones a la BD
+* Convención: El nombre de la Interfaz se debe definir como: I<Nombre Entidad Modelo>Repository
 
 ```
 namespace ApiPelicular.Repository.IRepository
@@ -38,8 +39,69 @@ namespace ApiPelicular.Repository.IRepository
 ``` 
 3) Definimos el repository
 * Por cada modelo creamos una clase Repository
-* Implementamos la interfaz correspondiente.
-* Debemos inyectar el ApplicationDbContext
+* Convención: El nombre de la clase se debe definir como: <Nombre Entidad Modelo>Repository
+* Implementamos la interfaz correspondiente, con la lógica de negocio .
+* Debemos inyectar la clase que contiene el archivo de contexto: el ApplicationDbContext
 
+```
+namespace ApiPelicular.Repository
+{
+    using ApiPelicular.Data;
+    using ApiPelicular.Models;
+    using ApiPelicular.Repository.IRepository;
+    public class CategoriaRepository : ICategoriaRepository
+    {
+        private readonly ApplicationDbContext _dbContext;
 
-   
+        public CategoriaRepository(ApplicationDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
+
+        public ICollection<Categoria> GetCategorias()
+        {
+            return _dbContext.Categoria.OrderBy(c => c.Nombre).ToList();
+        }
+        public Categoria GetCategoria(int categoriaId)
+        {
+            return _dbContext.Categoria.FirstOrDefault<Categoria>(c => c.Id == categoriaId);
+        }
+        public bool CreateCategoria(Categoria categoria)
+        {
+            categoria.FechaCreacion = DateTime.Now;
+            _dbContext.Categoria.Add(categoria);
+            return Guardar();
+        }
+        public bool UpdateCategoria(Categoria categoria)
+        {
+            categoria.FechaCreacion = DateTime.Now;
+            _dbContext.Categoria.Update(categoria);
+            return Guardar();
+
+        }
+        public bool DeleteCategoria(Categoria categoria)
+        {
+            _dbContext.Categoria.Remove(categoria);
+            return Guardar();
+        }
+
+        public bool ExisteCategoria(int categoriaId)
+        {
+            return _dbContext.Categoria.Any(c => c.Id == categoriaId);
+        }
+
+        public bool ExisteCategoria(string nombreCategoria)
+        {
+            bool existe = _dbContext.Categoria.Any(c => c.Nombre.ToLower().Trim() == nombreCategoria.ToLower().Trim());
+            return existe;
+        }
+
+        public bool Guardar()
+        {
+            return _dbContext.SaveChanges()>=0?true:false;
+        }
+
+    }
+}
+```
+4) Especificar en el modelo
