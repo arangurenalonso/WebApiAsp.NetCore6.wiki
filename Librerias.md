@@ -7,5 +7,5 @@
 * Función: Permite trabajar con migraciones, enviar las extenciones a la BD
 
 # AutoMapper
-* Nombre Paquete: Microsoft.EntityFrameworkCore.Tools
+* Nombre Paquete: AutoMapper
 * Función: Permite trabajar con DTO
