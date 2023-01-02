@@ -14,6 +14,8 @@
 # Paquetes a instalar
 1. AutoMapper
   * Permite trabajar con Dtos
+2. AutoMapper.Extensions.Microsoft.DependencyInjection
+  * Para poder inyectar
 
 # Implementación
 1. Instalar el paquete AutoMapper
@@ -31,7 +33,7 @@
   * Crea un mapa de inverso; es decir de la clase de la derecha y la clase de la izquierda; en el mismo ejemplo anterior, tambien se crearía un mapa entre CategoriaDto y Categoria
 
 
- 
+5. Inyectarlo En el program
 
 
 
