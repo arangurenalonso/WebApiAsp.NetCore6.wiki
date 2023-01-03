@@ -1,5 +1,6 @@
 #
 * [Crear Proyecto](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Crear-un-proyecto)
+* [Crear Librería de Clase](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Crear-Libreria-de-CLase)
 * [Nomenclatura Convención](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Nomenclatura)
 # Librerias
 * [Instalar Librerias](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Agregar-extensiones)
