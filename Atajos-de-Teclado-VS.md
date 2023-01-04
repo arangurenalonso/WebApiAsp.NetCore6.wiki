@@ -29,9 +29,14 @@
 * CTRL K + D
 * CTRL + A luego CTRL + K + F
 
+## Comentar Descomentar
+* CTRL K + C
+* CTRL K + U
 
-
-
+## Copiar, Cortar y Pegar
+* CTRL + C
+* CTRL + X
+* CTRL + V
 
 
 
