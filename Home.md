@@ -2,6 +2,7 @@
 * [Crear Proyecto](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Crear-un-proyecto)
 * [Crear Librería de Clase](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Crear-Libreria-de-CLase)
 * [Nomenclatura Convención](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Nomenclatura)
+* [Atajos Teclado](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Atajos-de-Teclado-VS)
 # Librerias
 * [Instalar Librerias](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Agregar-extensiones)
 * [Liberias](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Librerias)
