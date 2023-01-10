@@ -1,5 +1,5 @@
 # Definición
-* Entidad dentro de nuestra base de datos
+* Las clases modelo van a representar las entidades dentro de nuestra base de datos
 # Implementar
 * Crear carpeta Models
 <p>Carpeta que va a almacenar todos los modelos de la aplicación</p>
