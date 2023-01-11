@@ -3,6 +3,8 @@
 ![image](https://user-images.githubusercontent.com/69709834/210185295-9a0efedb-21a8-41ab-9b17-33a02b428905.png)
 
 ### Agregar
+<p>Debemos asegurarnos que debe apuntar al proyecto que tiene la conexion a la BD</p>
+
 * Comando para realizar la migración
 ```
 add-migration <nombre migracion>
