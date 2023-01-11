@@ -6,6 +6,20 @@
   * Nombre de la BD
   * Usuario
   * Contraseña 
+
+# Paquetes a instalar
+<p>Instalar en la capa Data o Infraestructura</p>
+
+1. SQL Server
+   1) Microsoft.EntityFrameworkCore.SqlServer
+    * Permite trabajar con la BD SqlServer
+   2) Microsoft.EntityFrameworkCore.Tools
+    * Permite trabajar con migraciones, enviar las extenciones a la BD
+2. MySql
+   1) Microsoft.EntityFrameworkCore
+   2) Microsoft.EntityFrameworkCore.Tools
+   3) Pomelo.EntityFrameworkCore.MySql
+
 ## Cadena de Conexión
 1. La cadena de Conexión se especifica en el archivo appsettings.json
 * Escribir la cadena de conexión
@@ -21,11 +35,7 @@
 
 ![image](https://user-images.githubusercontent.com/69709834/210185191-38495ac5-851a-420b-b0c6-1539b184d834.png)
 
-# Paquetes a instalar
-1. Microsoft.EntityFrameworkCore.SqlServer
-  * Permite trabajar con la BD SqlServer
-2. Microsoft.EntityFrameworkCore.Tools
-  * Permite trabajar con migraciones, enviar las extenciones a la BD
+
 
 # CodeFirst
 ## Archivo de contexto
