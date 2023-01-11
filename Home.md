@@ -9,7 +9,8 @@
 * [Liberias](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Librerias)
 # Contenido
 * [Conexión a la BD](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Conectar-a-una-base-de-datos)
-* [Migracion](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Migracion)
+* [EntityFrameWork](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/EntityFrameWork)
+  * [Migracion](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Migracion)
 * [Modelo](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Modelo)
 * [Controlador](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Controlador)
 * [Repository](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Repositorio-pattern)
@@ -20,4 +21,4 @@
 * [Validaciones](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Validaciones)
 
 # Patron de diseño
-* (Unidad de trabajo)[https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Patron-de-dise%C3%B1o-Unidad-de-trabajo]
+* [Unidad de trabajo](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Patron-de-dise%C3%B1o-Unidad-de-trabajo)
