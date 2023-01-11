@@ -17,7 +17,7 @@
 **<p>Instalar en la capa de la aplicación</p>**
 
 1) Microsoft.EntityFrameworkCore.Design
-  * Librería que va a disparar el proceso de migration
+    * Librería que va a disparar el proceso de migration
 
 # CodeFirst
 ## Archivo de contexto
