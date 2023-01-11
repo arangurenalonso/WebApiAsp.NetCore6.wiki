@@ -2,18 +2,22 @@
 * ORM para conectarse a la BD
 
 # Paquetes a instalar
-<p>Instalar en la capa Data o Infraestructura</p>
+**<p>Instalar en la capa Data o Infraestructura</p>**
 
 1. SQL Server
    1) Microsoft.EntityFrameworkCore.SqlServer
-    * Permite trabajar con la BD SqlServer
+      * Permite trabajar con la BD SqlServer
    2) Microsoft.EntityFrameworkCore.Tools
-    * Permite trabajar con migraciones, enviar las extenciones a la BD
+      * Permite trabajar con migraciones, enviar las extenciones a la BD
 2. MySql
    1) Microsoft.EntityFrameworkCore
    2) Microsoft.EntityFrameworkCore.Tools
    3) Pomelo.EntityFrameworkCore.MySql
 
+**<p>Instalar en la capa de la aplicación</p>**
+
+1) Microsoft.EntityFrameworkCore.Design
+  * Librería que va a disparar el proceso de migration
 
 # CodeFirst
 ## Archivo de contexto
