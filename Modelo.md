@@ -7,10 +7,10 @@
 ![image](https://user-images.githubusercontent.com/69709834/210181643-03971296-e4d3-4199-abc7-ffdf372d989f.png)
 * Crear clase Modelo
   * La tabla de la BD se va a llamar igual al nombre de la clase modelo
-  * Convención para el nombre de la clase
-    1. Primera letra en mayuscula 
+  * La clase debe ser pública
+  * Nomenclatura nombre de clase
+    1. Primera letra en mayuscula
     2. Nombre en singular
-    3. El nombre no puede incluir tildes ni empezar en número
     * Ejm: Pelicula
 
 * Definir las propiedades de la clase
@@ -22,24 +22,30 @@
        * Para utilizar la clase se necesita importa la clase: using System.ComponentModel.DataAnnotations;
        * [Id] -> Indica que el campo es Llave primaria
        * [Required] -> Indica que el Campo es Not Null
-  * Convención para el nombre de las propiedades
+  * Nomenclatura nombre propiedades
     1. Primera letra en mayuscula
     * Ejm: Id | Nombre 
+  * Llave foránea
+    1. Creo la propiedad que hace referencia a la tabla foránea
+      * Nomenclatura nombre llave foránea; <Nombre Clase Foránea>+Id Ejm: StreamerId
+        * public int StreamerId { get; set; } 
+    2. Clase que represente a la entidad
+    * Uso del 'virtual' en una propiedad o método, indica que puede ser sobreescrita por una clase derivada en el futuro
+    * Las propiedad que representa a la entidad de la llave foránea debe ser virutal
+      * public virtual Streamer? Streamer { get; set; }
+  * NOTA: Por Convención EntityFramework al leer una propiedad Id automáticamente la toma como clave primaria; o si dentro del nombre de la propiedad tiene incluye el Id Ejm: StreamerId; esta clave primaria va a ser autoincremental.
+  * NOTA: .Net6 te piden setear un valor por defecto para las propiedades o indicar que puede ser nula
+
 
 ```
 namespace ApiPelicular.Models
 {
     using System.ComponentModel.DataAnnotations;
-
-    public class Categoria
+    public class Streamer
     {
-        [Key]
         public int Id { get; set; }
-        [Required]
-        public string Nombre { get; set; }
-
-        public DateTime FechaCreacion { get; set; }
-
+        public string Nombre { get; set; }=string.Empty;
+        public string? Url { get; set; }
     }
 }
 ```
