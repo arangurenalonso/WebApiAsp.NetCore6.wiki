@@ -12,6 +12,7 @@
 * [EntityFrameWork](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/EntityFrameWork)
   * [Migracion](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Migracion)
   * [Consultas](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/EntityFrameWork_Consultas)
+  * [Linq](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Linq)
 * [Modelo](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Modelo)
 * [Controlador](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Controlador)
 * [Repository](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Repositorio-pattern)
