@@ -48,3 +48,14 @@ namespace CleanArchitecture.Data.Configuration
 }
 ```
 
+##  Definir propiedades
+
+* Cambiar el nombre a la tabla
+```
+builder.ToTable("Categoria");
+```
+
+* Definir el máximo de caracteres y campo requerido
+```
+builder.Property(p => p.Nombre).IsRequired().HasMaxLength(100);
+```
