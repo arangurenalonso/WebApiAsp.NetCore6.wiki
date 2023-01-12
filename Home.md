@@ -14,13 +14,15 @@
   * [Consultas](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/EntityFrameWork_Consultas)
   * [Linq](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Linq)
 * [Modelo](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Modelo)
+  * [Fluent Api](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Fluent-Api)
+  * [Data Annotation](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Validaciones)
 * [Controlador](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Controlador)
 * [Repository](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Repositorio-pattern)
 #
 * [DTO](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/DTOs)
 * [Inyeccion de dependencia](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Inyecci%C3%B3n-de-Dependencia)
 * [Relación Muchos a Muchos](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Relaci%C3%B3n-Muchos-a-Muchos)
-* [Validaciones](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Validaciones)
+
 
 # Patron de diseño
 * [Unidad de trabajo](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Patron-de-dise%C3%B1o-Unidad-de-trabajo)
