@@ -50,6 +50,7 @@ var streamer = await _dbContext.Streamers.FindAsync(1);
   * No puedes usar el Método No Tracking con el método find Async; debido a que el find Async busca un Record por la clave primaria
   * **No se puede actualizar el objeto**; ya que libera al objeto de la memoria temporal y por ende no se puede actualizar después.
   * Recomendado cuando se realize consultas a la BD de gran demanda que no necesiten posteriormente actualizar o eliminar los datos.
+  * No dejas abierto al ORM que esté haicendo seguieminto al objeto en la BD
 
 
 ```
