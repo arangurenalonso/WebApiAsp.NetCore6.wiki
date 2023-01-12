@@ -11,6 +11,7 @@
 * [Conexión a la BD](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Conectar-a-una-base-de-datos)
 * [EntityFrameWork](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/EntityFrameWork)
   * [Migracion](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Migracion)
+  * [Consultas](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/EntityFrameWork_Consultas)
 * [Modelo](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Modelo)
 * [Controlador](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Controlador)
 * [Repository](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Repositorio-pattern)
