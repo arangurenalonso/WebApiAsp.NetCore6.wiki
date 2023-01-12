@@ -1,6 +1,6 @@
 # Relación Muchos a Muchos
-* 1 Autor puede participar en muchos videos (1 Autor se realaciona con varios Libros)
-* 1 Video pueden participar por varios Autores (1 Libro se relaciona con varios Autores)
+* 1 Autor puede haber escrito muchos libros (1 Autor se realaciona con varios Libros)
+* 1 Libro puede ser escrito por varios Autores (1 Libro se relaciona con varios Autores)
 * La Relación Muchos a Muchos se modela utilizando una tabla intermedia; donde se va a colocar la relación de muchos a muchos
 ![image](https://user-images.githubusercontent.com/69709834/195144865-67064e29-07a3-4ec9-93c9-b188fc96ba9f.png)
 
