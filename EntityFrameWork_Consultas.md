@@ -42,3 +42,24 @@ var streamer = await _dbContext!.Streamers!.Where(x => x.Id==1).SingleOrDefaultA
 var streamer = await _dbContext.Streamers.FindAsync(1);
 ```
 
+## Tracking And NotTracking
+* AsTracking() -> Por defecto cuando se realiza un query o consulta en EF el Tracking por default está incorporado.
+  * Si se puede actualizar el objeto: Después de realizar la busqueda del elemento que deseo actualizar, este se mantiene en memoria. para que la siguiente transacción de update o delete se ejecute 
+* AsNoTracking() -> Indica que es NoTracking
+  * No puedes usar el Método No Tracking con el método find Async; debido a que el find Async busca un Record por la clave primaria
+  * **No se puede actualizar el objeto**; ya que libera al objeto de la memoria temporal y por ende no se puede actualizar después.
+  * Recomendado cuando se realize consultas a la BD de gran demanda que no necesiten posteriormente actualizar o eliminar los datos.
+
+
+```
+    var streamer = await _dbContext!.Streamers!.FirstOrDefaultAsync(x => x.Id == 1);
+    var streamer = await _dbContext!.Streamers!.AsTracking().FirstOrDefaultAsync(x => x.Id == 1);
+
+    var streamer1 = await _dbContext!.Streamers!.AsNoTracking().FirstOrDefaultAsync(x => x.Id == 2);
+
+    streamer.Nombre = "Netflix Super";
+    streamer1.Nombre = "Amazon Plus";
+
+    await _dbContext.SaveChangesAsync();
+```
+
