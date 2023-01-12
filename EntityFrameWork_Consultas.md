@@ -26,6 +26,7 @@ var streamers = await _dbContext!.Streamers!.Where(x => EF.Functions.Like(x.Name
 ```
 var streamer = await _dbContext!.Streamers!.Where(x => x.Name.Contains("a")).FirstAsync();
 var streamer = await _dbContext!.Streamers!.Where(x => x.Name.Contains("a")).FirstOrDefaultAsync();
+var streamer = await _dbContext!.Streamers!.AsTracking().FirstOrDefaultAsync(x => x.Id == 1);
 var streamer = await _dbContext!.Streamers!.FirstOrDefaultAsync(x => x.Name.Contains("a"));
 ```
 <p>En la consulta el resultado debe ser un único valor</p>
