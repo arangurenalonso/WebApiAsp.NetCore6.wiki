@@ -24,15 +24,17 @@ var streamers = await _dbContext!.Streamers!.Where(x => EF.Functions.Like(x.Name
 * FirstAsync: En el caso que la busqueda no me devuelva ningún record, lanza una excepción
 * FirstOrDefaultAsync: En el caso que la busqueda no me devuelva ningún record, devuelve null
 ```
-var streamer = await _dbContext!.Streamers!.Where(x => x.Nombre.Contains("a")).FirstAsync();
-var streamer = await _dbContext!.Streamers!.Where(x => x.Nombre.Contains("a")).FirstOrDefaultAsync();
-var streamer = await _dbContext!.Streamers!.FirstOrDefaultAsync(x => x.Nombre.Contains("a"));
+var streamer = await _dbContext!.Streamers!.Where(x => x.Name.Contains("a")).FirstAsync();
+var streamer = await _dbContext!.Streamers!.Where(x => x.Name.Contains("a")).FirstOrDefaultAsync();
+var streamer = await _dbContext!.Streamers!.FirstOrDefaultAsync(x => x.Name.Contains("a"));
 ```
 <p>En la consulta el resultado debe ser un único valor</p>
 
-* SingleOrDefaultAsync
+* SingleAsync: Si el resultado tiene más de un valor o no encuentra valor; entonces lanza una excepción
+* SingleOrDefaultAsync: Si el resultado tiene más de un valor o no encuentra valor; entonces devuelve un valor null
 ```
-var streamer = await _dbContext!.Streamers!.Where(x => x.Nombre.Contains("a")).SingleOrDefaultAsync();
+var streamer = await _dbContext!.Streamers!.Where(x => x.Id==1).SingleAsync();
+var streamer = await _dbContext!.Streamers!.Where(x => x.Id==1).SingleOrDefaultAsync();
 ```
 # Buscar por ID
 
