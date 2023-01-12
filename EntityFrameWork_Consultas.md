@@ -3,7 +3,7 @@
 using Microsoft.EntityFrameworkCore;
 ```
 
-# Busqueda
+# Busqueda Listado bajo condición
 ## Utilizando Landas
 ```
 var streamers = await _dbContext.Streamers.Where(x => x.Name== streamingName).ToListAsync();
