@@ -29,6 +29,7 @@
 
 # Patron de diseño
 * [Unidad de trabajo](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Patron-de-dise%C3%B1o-Unidad-de-trabajo)
+* [Mediator]()
 * [CQRS](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/CQRS)
 * [Estructura Clean Arquitecture](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Clean-Arquitecture)
   * [Repositorio Generico](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Creaci%C3%B3n-de-Interfaces-gen%C3%A9ricas-para-la-creaci%C3%B3n-de-Interfaces)
