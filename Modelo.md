@@ -3,8 +3,10 @@
 # Implementar
 * Crear carpeta Models
 <p>Carpeta que va a almacenar todos los modelos de la aplicación</p>
+  * Va dentro de la capa Core en Domain
+![image](https://user-images.githubusercontent.com/69709834/212228950-c8142c5d-04a3-4ae7-93b9-6db64fe4bebe.png)
 
-![image](https://user-images.githubusercontent.com/69709834/210181643-03971296-e4d3-4199-abc7-ffdf372d989f.png)
+
 ## Clase Modelo o Entidad
   * La tabla de la BD se va a llamar igual al nombre de la clase modelo
   * Nomenclatura nombre de clase
@@ -27,7 +29,23 @@
 * NOTA: Por Convención EntityFramework al leer una propiedad Id automáticamente la toma como clave primaria; o si dentro del nombre de la propiedad tiene incluye el Id Ejm: StreamerId; esta clave primaria va a ser autoincremental.
 * NOTA: .Net6 te piden setear un valor por defecto para las propiedades o indicar que puede ser nula
 
+## Base Model
+* Clase que van a extender las demás clases modelo; ya que incluye propiedades que todas las clases van a tener
 
+```
+namespace CleanArchitecture.Domain.Common
+{
+    public class BaseDomainModel
+    {
+        public int Id { get; set; }
+        public DateTime? CreatedDate { get; set; }
+        public string? CreatedBy { get; set; }
+        public DateTime? LasModifiedDate { get; set; }
+        public string? LastModifiedBy { get; set; }
+
+    }
+}
+```
 
 
 
