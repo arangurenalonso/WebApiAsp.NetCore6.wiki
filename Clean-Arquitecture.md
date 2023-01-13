@@ -55,6 +55,7 @@ Dentro de la Carpeta Application
  3) Features
     * Folder va a aplicar el patron de diseño CQRS, para manejar los casos de uso
     * Dependiendo los casos de Uso, se creará un subfolder en su interior que describa el proceso a implementar
+    * Representa las funcionalidades, caracteristicas, implementación de los casos de Uso que desarrollaremos en la aplicación
 
 ![image](https://user-images.githubusercontent.com/69709834/212421095-f29a6d95-aac9-4d5d-a7fb-36b5a4d5ca5d.png)
 
