@@ -28,6 +28,7 @@
 
 # Implementación Capa Application
 <p>Responsable de la definición e implementación de los casos de Uso, incluye reglas y excepciones en la lógica de sus procedimeintos</p>
+
 * Dentro de la Carpeta Application
   * Behaviors
     * Aplicará durante la implementación del caso de Uso, durante la ejecución de registro de un director de video podemos agregar behaviors (Comportamientos) relacionados al proceso que represente valiación de datos, login de transacción etc.
