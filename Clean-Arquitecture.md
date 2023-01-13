@@ -41,6 +41,7 @@
     * Folder va a aplicar el patron de diseño CQRS, para manejar los casos de uso
     * Dependiendo los casos de Uso, se creará un subfolder en su interior que describa el proceso a implementar
 
+![image](https://user-images.githubusercontent.com/69709834/212421095-f29a6d95-aac9-4d5d-a7fb-36b5a4d5ca5d.png)
 
 
 
