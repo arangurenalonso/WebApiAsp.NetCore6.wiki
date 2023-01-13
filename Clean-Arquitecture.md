@@ -18,3 +18,14 @@
   * Agregar el Proyecto Biblioteca de Clase Infraestructure
 
 ![image](https://user-images.githubusercontent.com/69709834/212225345-070fc757-f7e4-43c5-95d9-22f6f4a32303.png)
+
+# Agregar Referencia
+
+
+![image](https://user-images.githubusercontent.com/69709834/212226596-822db8cc-fa73-4011-8490-2c7ef29fac1a.png)
+
+
+
+
+
+
