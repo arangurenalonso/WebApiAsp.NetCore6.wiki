@@ -47,9 +47,11 @@ Dentro de la Carpeta Application
     * Aplicará durante la implementación del caso de Uso, durante la ejecución de registro de un director de video podemos agregar behaviors (Comportamientos) relacionados al proceso que represente valiación de datos, login de transacción etc.
  2) Contracts
     * Incluir las interfaces que represente la abstracción de la implementación de los casos de Uso [En programación se le llama contrato a una interface]
-    1) Crear la carpeta Persistence
+    1) Carpeta Persistence
        * Incluir todas las interfaces para realizar operaciones de consultas o transacciones que voy a realizar a una base de datos 
        * [Interfaces Genericas](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Creaci%C3%B3n-de-Interfaces-gen%C3%A9ricas-para-la-creaci%C3%B3n-de-Interfaces)
+    1) Carpeta Infraestructure
+       * Incluir todas las interfaces para los servicios externos que utilize mi aplicación 
  3) Features
     * Folder va a aplicar el patron de diseño CQRS, para manejar los casos de uso
     * Dependiendo los casos de Uso, se creará un subfolder en su interior que describa el proceso a implementar
