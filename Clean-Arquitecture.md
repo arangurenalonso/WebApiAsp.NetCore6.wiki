@@ -9,6 +9,19 @@
   * Core
   * Infraestructure
 
+* Librerias
+  * API
+  * Core
+    * Application    
+      1) AutoMapper
+      2) AutoMapper.Extensions.Microsoft.DependencyInjection
+      3) FluentValidation
+      4) FluentValidation.DependencyInjectionExtensions
+      5) MediatR.Extensions.Microsoft.DependencyInjection
+      6) Microsoft.Extensions.Logging.Abstractions
+    * Domain
+  * Infraestructure
+
 * Dentro de la Carpeta API
   * Agregar el proyecto ASP.NET Core Web API
 * Dentro de la carpeta Core
@@ -29,15 +42,15 @@
 # Implementación Capa Application
 <p>Responsable de la definición e implementación de los casos de Uso, incluye reglas y excepciones en la lógica de sus procedimeintos</p>
 
-* Dentro de la Carpeta Application
-  * Behaviors
+Dentro de la Carpeta Application
+ 1) Behaviors
     * Aplicará durante la implementación del caso de Uso, durante la ejecución de registro de un director de video podemos agregar behaviors (Comportamientos) relacionados al proceso que represente valiación de datos, login de transacción etc.
-  * Contracts
-    * Incluir las interfaces que represente la abstracción de la implementación de los casos de Uso
-    * En programación se le llama contrato a una insterface
-    * En las interfaces van los métodos que a futuro se van a implementar
-    * [Interfaces Genericas](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Creaci%C3%B3n-de-Interfaces-gen%C3%A9ricas-para-la-creaci%C3%B3n-de-Interfaces)
-  * Features
+ 2) Contracts
+    * Incluir las interfaces que represente la abstracción de la implementación de los casos de Uso [En programación se le llama contrato a una interface]
+    1) Crear la carpeta Persistence
+       * Incluir todas las interfaces para realizar operaciones de consultas o transacciones que voy a realizar a una base de datos 
+       * [Interfaces Genericas](https://github.com/arangurenalonso/WebApiAsp.NetCore6/wiki/Creaci%C3%B3n-de-Interfaces-gen%C3%A9ricas-para-la-creaci%C3%B3n-de-Interfaces)
+ 3) Features
     * Folder va a aplicar el patron de diseño CQRS, para manejar los casos de uso
     * Dependiendo los casos de Uso, se creará un subfolder en su interior que describa el proceso a implementar
 
