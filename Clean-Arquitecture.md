@@ -13,6 +13,7 @@
   * Agregar el proyecto ASP.NET Core Web API
 * Dentro de la carpeta Core
   * Agregar el Proyecto Biblioteca de Clase Application
+    * Encargada de la definición e implementación de los Casos de Uso de Negocio; que incluye reglas y excepciones en la lógica de los procedimeintos
   * Agregar el Proyecto Biblioteca de Clase Domain 
 * Dentro de la carpeta Infraestructure
   * Agregar el Proyecto Biblioteca de Clase Infraestructure
