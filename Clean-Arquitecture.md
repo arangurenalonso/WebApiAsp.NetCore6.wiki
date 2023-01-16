@@ -40,6 +40,7 @@
 
 
 # Implementación Capa Application
+<p>Todos los casos de uso se desarrollan en la capa Application</p>
 <p>Responsable de la definición e implementación de los casos de Uso, incluye reglas y excepciones en la lógica de sus procedimeintos</p>
 
 Dentro de la Carpeta Application
