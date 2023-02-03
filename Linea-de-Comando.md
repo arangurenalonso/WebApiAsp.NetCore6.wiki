@@ -31,6 +31,7 @@
   * dotnet add src/Api/Ecommerce.Api.csproj reference src/Core/Ecommerce.Application/Ecommerce.Application.csproj
   * dotnet add src/Api/Ecommerce.Api.csproj reference src/Infrastructure/Ecommerce.Infrastructure.csproj 
   
+![image](https://user-images.githubusercontent.com/69709834/216670324-ece9f0d3-970b-4848-baa0-c86384167407.png)
 
 
 
