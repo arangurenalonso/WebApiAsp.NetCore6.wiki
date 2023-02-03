@@ -37,3 +37,10 @@
 * dotnet run --project src/api
   * dotnet run --project [Especifico ruta del proyecto]
   * http://localhost:5000/swagger/index.html
+
+# Agregar una libreria
+1. Ubicarme dentro del proyecto que voy a añadir el paquete nuget
+2. 
+  * dotnet add package Microsoft.AspNetCore.Identity --version 2.2.0
+  * dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore --version 7.0.0
+
