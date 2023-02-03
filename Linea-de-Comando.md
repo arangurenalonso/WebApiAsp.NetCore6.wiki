@@ -24,6 +24,7 @@
 # Agregar dependencia por referencia entre proyectos
 <p>Diferencia entre "Dependencia basada en la creación de objetos" y "Dependencia por referencia entre proyectos"</p>
 <p>Dependencia por referencia entre proyectos -> Los recursos de un proyecto son accesible para otro proyecto; es decir todos los recursos, clases del proyecto van a ser visibles en el otro proyecto</p>
+
 * dotnet add [ruta de proyecto] reference [ruta del proyecto a referenciar]
   * dotnet add src/Infrastructure/Ecommerce.Infrastructure.csproj reference src/Core/Ecommerce.Application/Ecommerce.Application.csproj
   * dotnet add src/Core/Ecommerce.Application/Ecommerce.Application.csproj reference src/Core/Ecommerce.Domain/Ecommerce.Domain.csproj
