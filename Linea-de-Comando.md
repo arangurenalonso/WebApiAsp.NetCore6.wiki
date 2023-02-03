@@ -35,4 +35,5 @@
 
 # Ejecutar el proyecto
 * dotnet run --project src/api
-
+  * dotnet run --project [Especifico ruta del proyecto]
+  * http://localhost:5000/swagger/index.html
